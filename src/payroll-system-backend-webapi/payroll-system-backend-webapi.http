@@ -1,0 +1,6 @@
+@payroll_system_backend_webapi_HostAddress = http://localhost:5272
+
+GET {{payroll_system_backend_webapi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

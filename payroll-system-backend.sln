@@ -3,6 +3,16 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "payroll-system-backend-domain", "src\payroll-system-backend-domain\payroll-system-backend-domain.csproj", "{DC706C9E-0903-42AB-B6A5-4F8E335CB874}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "payroll-system-backend-application", "src\payroll-system-backend-application\payroll-system-backend-application.csproj", "{E4D2D34A-194A-4877-A0DA-34860F503794}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "payroll-system-backend-infrastructure", "src\payroll-system-backend-infrastructure\payroll-system-backend-infrastructure.csproj", "{2A6FBE37-DCE3-453C-B61A-F3F7D1258175}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "payroll-system-backend-webapi", "src\payroll-system-backend-webapi\payroll-system-backend-webapi.csproj", "{69F66ABB-53FB-4495-9D99-4E1B228AF498}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -10,5 +20,29 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DC706C9E-0903-42AB-B6A5-4F8E335CB874}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC706C9E-0903-42AB-B6A5-4F8E335CB874}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC706C9E-0903-42AB-B6A5-4F8E335CB874}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC706C9E-0903-42AB-B6A5-4F8E335CB874}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E4D2D34A-194A-4877-A0DA-34860F503794}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E4D2D34A-194A-4877-A0DA-34860F503794}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E4D2D34A-194A-4877-A0DA-34860F503794}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E4D2D34A-194A-4877-A0DA-34860F503794}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2A6FBE37-DCE3-453C-B61A-F3F7D1258175}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A6FBE37-DCE3-453C-B61A-F3F7D1258175}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A6FBE37-DCE3-453C-B61A-F3F7D1258175}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2A6FBE37-DCE3-453C-B61A-F3F7D1258175}.Release|Any CPU.Build.0 = Release|Any CPU
+		{69F66ABB-53FB-4495-9D99-4E1B228AF498}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{69F66ABB-53FB-4495-9D99-4E1B228AF498}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{69F66ABB-53FB-4495-9D99-4E1B228AF498}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{69F66ABB-53FB-4495-9D99-4E1B228AF498}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{DC706C9E-0903-42AB-B6A5-4F8E335CB874} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{E4D2D34A-194A-4877-A0DA-34860F503794} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{2A6FBE37-DCE3-453C-B61A-F3F7D1258175} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{69F66ABB-53FB-4495-9D99-4E1B228AF498} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal
