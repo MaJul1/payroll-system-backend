@@ -7,4 +7,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="../payroll-system-backend-application/payroll-system-backend-application.csproj" />
+  </ItemGroup>
+
 </Project>

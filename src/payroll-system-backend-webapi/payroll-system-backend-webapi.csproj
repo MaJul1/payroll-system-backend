@@ -12,4 +12,9 @@
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="9.0.6" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="../payroll-system-backend-application/payroll-system-backend-application.csproj" />
+    <ProjectReference Include="../payroll-system-backend-infrastructure/payroll-system-backend-infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>
