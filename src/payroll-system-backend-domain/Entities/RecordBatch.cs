@@ -1,0 +1,13 @@
+using System;
+
+namespace payroll_system_backend_domain.Entities;
+
+public class RecordBatch
+{
+  public int Id { get; set; }
+  public string Name { get; set; } = null!;
+  public DateOnly StartDate { get; set; }
+  public DateOnly EndDate { get; set; }
+
+  public ICollection<Record> Records { get; set; } = null!;
+}

@@ -1,0 +1,16 @@
+using System;
+
+namespace payroll_system_backend_domain.Entities;
+
+public class Payroll
+{
+  public int Id { get; set; }
+  public string EmployeeId { get; set; } = null!;
+  public string FullName { get; set; } = null!;
+  public DateOnly StartDate { get; set; }
+  public DateOnly EndDate { get; set; }
+  public DateTime CreationDate { get; set; }
+  public double Deductions { get; set; }
+  public double Additions { get; set; }
+  public double GrossPay { get; set; }
+}
