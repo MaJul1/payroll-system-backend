@@ -7,8 +7,8 @@ namespace payroll_system_backend_infrastructure;
 
 public static class DependencyInjection
 {
-  public static IServiceCollection AddInfrasctructure( this IServiceCollection services, IConfiguration configuration)
-  {
+  public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+  { 
     services.AddDbContext<ApplicationDbContext>(context =>
     {
       

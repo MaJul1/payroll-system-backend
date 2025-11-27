@@ -8,9 +8,11 @@ namespace payroll_system_backend_webapi.Controllers
     public class PingController : ControllerBase
     {
         [HttpGet]
-        public IActionResult Ping()
+        public IActionResult Ping(IConfiguration configuration)
         {
-            return Ok("Ping");
+            string result = configuration["MaJul"] ?? "Key not found";
+
+            return Ok(result);
         }
     }
 }
