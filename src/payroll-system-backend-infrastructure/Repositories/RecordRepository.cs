@@ -1,6 +1,6 @@
 using System;
 using Microsoft.EntityFrameworkCore;
-using payroll_system_backend_application.Record;
+using payroll_system_backend_application.Records;
 using payroll_system_backend_domain.Entities;
 using payroll_system_backend_infrastructure.Persistance;
 
