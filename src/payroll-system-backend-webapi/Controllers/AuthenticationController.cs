@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using payroll_system_backend_webapi.Authentication;
@@ -19,12 +20,12 @@ namespace payroll_system_backend_webapi.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginRequestDTO request)
         {
-            var isAuthenticated = await _authenticationService.Login(request.Username, request.Password);
-            if (isAuthenticated)
+            var response = await _authenticationService.Login(request.Username, request.Password);
+            if (response == null)
             {
-                return Ok(new { Message = "Login successful" });
+                return Unauthorized(new { Message = "Invalid username or password" });
             }
-            return Unauthorized(new { Message = "Invalid credentials" });
+            return Ok(response);
         }
 
         [HttpPost("logout")]
@@ -35,10 +36,10 @@ namespace payroll_system_backend_webapi.Controllers
         }
 
         [HttpGet("status")]
+        [Authorize]
         public IActionResult IsAuthenticated()
         {
-            var isAuthenticated = _authenticationService.IsUserAuthenticated();
-            return Ok(new { IsAuthenticated = isAuthenticated });
+            return Ok();
         }
     }
 }

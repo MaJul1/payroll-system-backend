@@ -1,6 +1,9 @@
 using System;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using payroll_system_backend_webapi.Authentication.DTO;
+using payroll_system_backend_webapi.Interface;
 
 namespace payroll_system_backend_webapi.Authentication;
 
@@ -8,39 +11,27 @@ public class AuthenticationService : IAuthenticationService
 {
   private readonly IConfiguration _configuration;
   private readonly IHttpContextAccessor _httpContextAccessor;
-  public AuthenticationService(IConfiguration configuration, IHttpContextAccessor httpContextAccessor)
+  private readonly IJwtService _jwtService;
+  public AuthenticationService(IConfiguration configuration, IHttpContextAccessor httpContextAccessor, IJwtService jwtService)
   {
     _configuration = configuration;
     _httpContextAccessor = httpContextAccessor;
-  }
-
-  public bool IsUserAuthenticated()
-  {
-    var user = _httpContextAccessor.HttpContext?.User;
-    return user != null && user.Identity != null && user.Identity.IsAuthenticated;
+    _jwtService = jwtService;
   }
 
 
-  public async Task<bool> Login(string username, string password)
+  public async Task<LoginResponseDTO> Login(string username, string password)
   {
     var validUsername = _configuration["auth:username"];
     var validPassword = _configuration["auth:password"];
 
     if (username == validUsername && password == validPassword)
     {
-      var claims = new List<Claim>
-      {
-        new Claim(ClaimTypes.Name, username)
-      };
-
-      var claimsIdentity = new ClaimsIdentity(claims, "Login");
-
-      await _httpContextAccessor.HttpContext?.SignInAsync(new ClaimsPrincipal(claimsIdentity))!;
-
-      return true;
+      var token = _jwtService.GenerateToken(username);
+      return new LoginResponseDTO { Token = token };
     }
 
-    return false;
+    return null!;
   }
 
 
