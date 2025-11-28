@@ -2,6 +2,7 @@ using Mediator;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using payroll_system_backend_application.Adjustments.Commands;
+using payroll_system_backend_application.Adjustments.Commands.EditAdjustment;
 using payroll_system_backend_application.Adjustments.Queries.GetAllAdjustments;
 using payroll_system_backend_application.Adjustments.Queries.GetAllAdjustmentsWithOptions;
 
@@ -41,6 +42,14 @@ namespace payroll_system_backend_webapi.Controllers
             var response = await _mediator.Send(request);
 
             return Ok(response);
+        }
+
+        [HttpPost("edit-adjustment")]
+        public async Task<IActionResult> EditAdjustment([FromBody] EditAdjustmentRequest request)
+        {
+            await _mediator.Send(request);
+
+            return Ok();
         }
     }
 }
