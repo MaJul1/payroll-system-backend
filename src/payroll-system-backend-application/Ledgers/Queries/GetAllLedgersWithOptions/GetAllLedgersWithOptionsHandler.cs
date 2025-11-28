@@ -24,13 +24,14 @@ public class GetAllLedgersWithOptionHandler : IRequestHandler<GetAllLedgersWithO
       l.Id.ToString().Contains(request.Search)
     )
     .Where(l => l.IsArchived == request.IsArchived)
-    .OrderBy(r => r.CreationDate)
-    .Skip((request.Page - 1 ?? 1 - 1) * 20)
+    .OrderBy(r => r.CreationDate);
+
+    var paginatedLedgers = filteredLedgers
+    .Skip(((request.Page ?? 1) - 1) * 20)
     .Take(20);
 
-    var dto = filteredLedgers.Select(l => l.ToDTO());
-    int totalCount = dto.Count();
-
+    var dto = paginatedLedgers.Select(l => l.ToDTO());
+    int totalCount = filteredLedgers.Count();
 
     return new GetAllLedgersWithOptionResponse
     {

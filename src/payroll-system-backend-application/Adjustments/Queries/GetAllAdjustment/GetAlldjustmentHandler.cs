@@ -20,17 +20,20 @@ public class GetAlldjustmentHandler : IRequestHandler<GetAllAdjustmentRequest, G
       .Where(a => string.IsNullOrEmpty(request.Search) ||
         a.Name.Contains(request.Search, StringComparison.OrdinalIgnoreCase) ||
         a.Id.ToString().Contains(request.Search))
-        .OrderBy(a => a.Id)
-        .Skip(((request.PageNumber ?? 1) - 1) * 20)
+        .OrderBy(a => a.Id);
+
+      var paginatedAdjustments = filteredAdjustments
+        .Skip((request.PageNumber ?? 1 - 1) * 20)
         .Take(20);
+
       
-      var dto = filteredAdjustments.Select(a => a.ToDTO());
+      var dto = paginatedAdjustments.Select(a => a.ToDTO());
 
       return new GetAllAdjustmentResponse
       {
         Adjustments = dto,
         PageNumber = request.PageNumber ?? 1,
-        TotalPage = (int)Math.Ceiling((double)adjustments.Count() / 20)
+        TotalPage = (int)Math.Ceiling((double)filteredAdjustments.Count() / 20)
       };
   }
 }
