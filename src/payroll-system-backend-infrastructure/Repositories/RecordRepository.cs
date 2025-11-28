@@ -1,12 +1,13 @@
 using System;
 using Microsoft.EntityFrameworkCore;
+using payroll_system_backend_application.Interfaces;
 using payroll_system_backend_application.Records;
 using payroll_system_backend_domain.Entities;
 using payroll_system_backend_infrastructure.Persistance;
 
 namespace payroll_system_backend_infrastructure.Repositories;
 
-public class RecordRepository : IRecordRepository
+public class RecordRepository : IRepository<Record>
 {
   private readonly ApplicationDbContext _context;
   public RecordRepository(ApplicationDbContext context)
@@ -51,9 +52,24 @@ public class RecordRepository : IRecordRepository
     return record;
   }
 
-  public Task UpdateAsync(Record entity)
+  public Task<int> GetCountAsync()
   {
-    _context.Records.Update(entity);
-    return _context.SaveChangesAsync();
+    return _context.Records.CountAsync();
+  }
+
+  public async Task UpdateAsync(Record entity)
+  {
+    var record = await _context.Records.FindAsync(entity.Id);
+    if (record != null)
+    {
+      record.EmployeeId = entity.EmployeeId;
+      record.FullName = entity.FullName;
+      record.HoursGarnered = entity.HoursGarnered;
+      record.Late = entity.Late;
+      record.Overtime = entity.Overtime;
+      record.HourlyRate = entity.HourlyRate;
+
+      await _context.SaveChangesAsync();
+    }
   }
 }

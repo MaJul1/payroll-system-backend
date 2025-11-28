@@ -79,6 +79,9 @@ namespace payroll_system_backend_infrastructure.Migrations
                     b.Property<double>("GrossPay")
                         .HasColumnType("float");
 
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("bit");
+
                     b.Property<DateOnly>("StartDate")
                         .HasColumnType("date");
 

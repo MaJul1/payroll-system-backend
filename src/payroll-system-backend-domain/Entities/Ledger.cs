@@ -1,4 +1,5 @@
 using System;
+using System.Dynamic;
 
 namespace payroll_system_backend_domain.Entities;
 
@@ -13,4 +14,5 @@ public class Ledger
   public double Deductions { get; set; }
   public double Additions { get; set; }
   public double GrossPay { get; set; }
+  public bool IsArchived {get; set;}
 }

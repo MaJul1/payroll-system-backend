@@ -3,6 +3,7 @@ using Azure.Identity;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using payroll_system_backend_application;
 using payroll_system_backend_infrastructure;
 using payroll_system_backend_webapi.Authentication;
 using payroll_system_backend_webapi.Interface;
@@ -57,7 +58,7 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddAuthorization();
 
-builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddInfrastructure(builder.Configuration).AddApplication();
 
 var app = builder.Build();
 

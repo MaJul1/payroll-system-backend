@@ -1,9 +1,13 @@
 using System;
 using Azure.Identity;
+using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using payroll_system_backend_application.Interfaces;
+using payroll_system_backend_domain.Entities;
 using payroll_system_backend_infrastructure.Persistance;
+using payroll_system_backend_infrastructure.Repositories;
 
 namespace payroll_system_backend_infrastructure;
 
@@ -11,6 +15,9 @@ public static class DependencyInjection
 {
   public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
   { 
+    services.AddScoped<IRepository<Record>, RecordRepository>();
+    services.AddScoped<IRepository<Ledger>, LedgerRepository>();
+
     services.AddDbContext<ApplicationDbContext>(context =>
     {
       context.UseAzureSql(configuration["SQLConnectionString"]!);
