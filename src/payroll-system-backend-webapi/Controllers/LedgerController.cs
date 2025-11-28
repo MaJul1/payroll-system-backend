@@ -2,11 +2,13 @@ using System.Threading.Tasks;
 using Mediator;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using payroll_system_backend_application.Ledgers.Commands;
+using payroll_system_backend_application.Ledgers.Commands.UnarchiveRecord;
 using payroll_system_backend_application.Ledgers.Queries.GetAllLedger;
 
 namespace payroll_system_backend_webapi.Controllers
 {
-    [Route("api/private/[controller]")]
+    [Route("api/private/ledger")]
     [ApiController]
     public class LedgerController : ControllerBase
     {
@@ -24,6 +26,20 @@ namespace payroll_system_backend_webapi.Controllers
         {
             var result = await _mediator.Send(request);
             return Ok(result);
+        }
+
+        [HttpPost("archive-ledger")]
+        public async Task<IActionResult> ArchiveLedger([FromBody] ArchiveRecordRequest request)
+        {
+            await _mediator.Send(request);
+            return Ok();
+        }
+
+        [HttpPost("unarchive-ledger")]
+        public async Task<IActionResult> UnarchiveLedger([FromBody] UnarchiveLedgerRequest request)
+        {
+            await _mediator.Send(request);
+            return Ok();
         }
     }
 }

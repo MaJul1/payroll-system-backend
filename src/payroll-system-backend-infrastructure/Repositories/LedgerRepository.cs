@@ -58,6 +58,8 @@ public class LedgerRepository : IRepository<Ledger>
       ledger.FullName = entity.FullName;
       ledger.GrossPay = entity.GrossPay;
       ledger.StartDate = entity.StartDate;
+      ledger.NetPay = entity.NetPay;
+      ledger.IsArchived = entity.IsArchived;
 
       await _context.SaveChangesAsync();
     }
