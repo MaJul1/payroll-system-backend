@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using payroll_system_backend_application.Ledgers.Commands;
 using payroll_system_backend_application.Ledgers.Commands.UnarchiveRecord;
-using payroll_system_backend_application.Ledgers.Queries.GetAllLedger;
+using payroll_system_backend_application.Ledgers.Queries.GetAllLedgersWithOption;
 
 namespace payroll_system_backend_webapi.Controllers
 {
@@ -22,7 +22,7 @@ namespace payroll_system_backend_webapi.Controllers
         }
 
         [HttpGet("get-all-ledgers")]
-        public async Task<ActionResult<GetAllLedgerResponse>> GetAllLedgers([FromQuery] GetAllLedgerRequest request)
+        public async Task<ActionResult<GetAllLedgersWithOptionResponse>> GetAllLedgers([FromQuery] GetAllLedgersWithOptionRequest request)
         {
             var result = await _mediator.Send(request);
             return Ok(result);

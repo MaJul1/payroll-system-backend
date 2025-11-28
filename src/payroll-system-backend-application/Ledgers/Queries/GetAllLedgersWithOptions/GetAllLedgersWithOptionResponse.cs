@@ -1,8 +1,8 @@
 using System;
 
-namespace payroll_system_backend_application.Ledgers.Queries.GetAllLedger;
+namespace payroll_system_backend_application.Ledgers.Queries.GetAllLedgersWithOption;
 
-public class GetAllLedgerResponse
+public class GetAllLedgersWithOptionResponse
 {
   public IEnumerable<LedgerDTO> Ledgers { get; set; } = null!;
   public int TotalCount { get; set; }

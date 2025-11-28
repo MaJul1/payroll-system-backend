@@ -3,17 +3,17 @@ using Mediator;
 using payroll_system_backend_application.Interfaces;
 using payroll_system_backend_domain.Entities;
 
-namespace payroll_system_backend_application.Ledgers.Queries.GetAllLedger;
+namespace payroll_system_backend_application.Ledgers.Queries.GetAllLedgersWithOption;
 
-public class GetAllLedgerHandler : IRequestHandler<GetAllLedgerRequest, GetAllLedgerResponse>
+public class GetAllLedgersWithOptionHandler : IRequestHandler<GetAllLedgersWithOptionRequest, GetAllLedgersWithOptionResponse>
 {
   private readonly IRepository<Ledger> _repository;
-  public GetAllLedgerHandler(IRepository<Ledger> repository)
+  public GetAllLedgersWithOptionHandler(IRepository<Ledger> repository)
   {
     _repository = repository;
   }
 
-  async ValueTask<GetAllLedgerResponse> IRequestHandler<GetAllLedgerRequest, GetAllLedgerResponse>.Handle(GetAllLedgerRequest request, CancellationToken cancellationToken)
+  async ValueTask<GetAllLedgersWithOptionResponse> IRequestHandler<GetAllLedgersWithOptionRequest, GetAllLedgersWithOptionResponse>.Handle(GetAllLedgersWithOptionRequest request, CancellationToken cancellationToken)
   {
     var ledgers = await _repository.GetAllAsNoTrackingAsync();
 
@@ -32,7 +32,7 @@ public class GetAllLedgerHandler : IRequestHandler<GetAllLedgerRequest, GetAllLe
     int totalCount = dto.Count();
 
 
-    return new GetAllLedgerResponse
+    return new GetAllLedgersWithOptionResponse
     {
       Ledgers = dto,
       TotalCount = totalCount,
