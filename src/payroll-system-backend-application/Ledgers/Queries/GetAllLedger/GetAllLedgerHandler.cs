@@ -23,6 +23,7 @@ public class GetAllLedgerHandler : IRequestHandler<GetAllLedgerRequest, GetAllLe
       l.EmployeeId.Contains(request.Search, StringComparison.OrdinalIgnoreCase) ||
       l.Id.ToString().Contains(request.Search)
     )
+    .Where(l => l.IsArchived == request.IsArchived)
     .OrderBy(r => r.CreationDate)
     .Skip((request.Page - 1 ?? 1 - 1) * 20)
     .Take(20);

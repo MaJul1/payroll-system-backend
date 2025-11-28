@@ -7,4 +7,5 @@ public class GetAllLedgerRequest : IRequest<GetAllLedgerResponse>
 {
   public int? Page {get; set;}
   public string? Search {get; set;}
+  public bool IsArchived {get; set;} = false;
 }
