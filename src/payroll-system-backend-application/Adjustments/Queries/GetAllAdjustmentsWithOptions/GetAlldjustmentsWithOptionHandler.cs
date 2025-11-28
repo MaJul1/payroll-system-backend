@@ -23,7 +23,7 @@ public class GetAlldjustmentsWithOptionsHandler : IRequestHandler<GetAllAdjustme
         .OrderBy(a => a.Id);
 
       var paginatedAdjustments = filteredAdjustments
-        .Skip((request.PageNumber ?? 1 - 1) * 20)
+        .Skip(((request.PageNumber ?? 1) - 1) * 20)
         .Take(20);
 
       

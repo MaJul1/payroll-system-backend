@@ -26,12 +26,12 @@ builder.Configuration.AddAzureKeyVault(
 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowReactApp", policy =>
+    options.AddPolicy("AllowAll", policy =>
     {
-        policy.WithOrigins("http://localhost:5173")
-              .AllowAnyHeader()
-              .AllowAnyMethod()
-              .AllowCredentials();
+        policy
+            .AllowAnyOrigin()   // any website, localhost, app, mobile
+            .AllowAnyMethod()   // GET, POST, PUT, DELETE, etc.
+            .AllowAnyHeader();  // Authorization header for JWT
     });
 });
 
@@ -71,7 +71,7 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.UseCors("AllowReactApp");
+app.UseCors("AllowAll");
 
 app.UseAuthentication();
 app.UseAuthorization();
