@@ -3,16 +3,16 @@ using Mediator;
 using payroll_system_backend_application.Interfaces;
 using payroll_system_backend_domain.Entities;
 
-namespace payroll_system_backend_application.Adjustments.Queries.GetAllAdjustment;
+namespace payroll_system_backend_application.Adjustments.Queries.GetAllAdjustmentsWithOptions;
 
-public class GetAlldjustmentHandler : IRequestHandler<GetAllAdjustmentRequest, GetAllAdjustmentResponse>
+public class GetAlldjustmentsWithOptionsHandler : IRequestHandler<GetAllAdjustmentsWithOptionsRequest, GetAllAdjustmentsWithOptionsResponse>
 {
   private readonly IRepository<Adjustment> _repository;
-  public GetAlldjustmentHandler (IRepository<Adjustment> repository)
+  public GetAlldjustmentsWithOptionsHandler (IRepository<Adjustment> repository)
   {
     _repository = repository;
   }
-  public async ValueTask<GetAllAdjustmentResponse> Handle(GetAllAdjustmentRequest request, CancellationToken cancellationToken)
+  public async ValueTask<GetAllAdjustmentsWithOptionsResponse> Handle(GetAllAdjustmentsWithOptionsRequest request, CancellationToken cancellationToken)
   {
     var adjustments = await _repository.GetAllAsNoTrackingAsync();
     
@@ -29,7 +29,7 @@ public class GetAlldjustmentHandler : IRequestHandler<GetAllAdjustmentRequest, G
       
       var dto = paginatedAdjustments.Select(a => a.ToDTO());
 
-      return new GetAllAdjustmentResponse
+      return new GetAllAdjustmentsWithOptionsResponse
       {
         Adjustments = dto,
         PageNumber = request.PageNumber ?? 1,

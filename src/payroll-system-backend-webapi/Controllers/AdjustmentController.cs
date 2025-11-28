@@ -2,7 +2,8 @@ using Mediator;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using payroll_system_backend_application.Adjustments.Commands;
-using payroll_system_backend_application.Adjustments.Queries.GetAllAdjustment;
+using payroll_system_backend_application.Adjustments.Queries.GetAllAdjustments;
+using payroll_system_backend_application.Adjustments.Queries.GetAllAdjustmentsWithOptions;
 
 namespace payroll_system_backend_webapi.Controllers
 {
@@ -24,10 +25,20 @@ namespace payroll_system_backend_webapi.Controllers
             return Ok();
         }
 
-        [HttpGet("get-all-adjustment-with-options")]
-        public async Task<IActionResult> GetAllAdjustmentWithOptions([FromQuery] GetAllAdjustmentRequest request)
+        [HttpGet("get-all-adjustments-with-options")]
+        public async Task<IActionResult> GetAllAdjustmentWithOptions([FromQuery] GetAllAdjustmentsWithOptionsRequest request)
         {
             var response =  await _mediator.Send(request);
+
+            return Ok(response);
+        }
+
+        [HttpGet("get-all-adjustments")]
+        public async Task<IActionResult> GetAllAdjustments()
+        {
+            var request = new GetAllAdjustmentsRequest();
+
+            var response = await _mediator.Send(request);
 
             return Ok(response);
         }
