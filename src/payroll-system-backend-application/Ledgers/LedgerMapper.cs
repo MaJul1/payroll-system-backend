@@ -18,7 +18,8 @@ public static class LedgerMapper
       Deductions = ledger.Deductions,
       Additions = ledger.Additions,
       GrossPay = ledger.GrossPay,
-      IsArchived = ledger.IsArchived
+      IsArchived = ledger.IsArchived,
+      NetPay = ledger.NetPay
     };
   }
 }

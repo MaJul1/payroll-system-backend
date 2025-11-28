@@ -82,6 +82,9 @@ namespace payroll_system_backend_infrastructure.Migrations
                     b.Property<bool>("IsArchived")
                         .HasColumnType("bit");
 
+                    b.Property<double>("NetPay")
+                        .HasColumnType("float");
+
                     b.Property<DateOnly>("StartDate")
                         .HasColumnType("date");
 

@@ -14,5 +14,6 @@ public class Ledger
   public double Deductions { get; set; }
   public double Additions { get; set; }
   public double GrossPay { get; set; }
+  public double NetPay {get; set;}
   public bool IsArchived {get; set;}
 }
