@@ -30,7 +30,7 @@ public class AdjustmentRepository : IRepository<Adjustment>
     }
   }
 
-  public async Task<IEnumerable<Adjustment>> GetAllAsNoQueryAsync()
+  public async Task<IEnumerable<Adjustment>> GetAllAsNoTrackingAsync()
   {
     return await Task.FromResult(_context.Adjustments.AsNoTracking().AsEnumerable());
   }

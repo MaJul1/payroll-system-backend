@@ -19,4 +19,18 @@ public static class AdjustmentMapper
 
     return adjustment;
   }
+
+  public static AdjustmentDTO ToDTO(this Adjustment adjustment)
+  {
+    AdjustmentDTO dto = new()
+    {
+      Id = adjustment.Id,
+      Name = adjustment.Name,
+      Type = adjustment.Type,
+      Amount = adjustment.Amount,
+      PercentageByBasePay = adjustment.PercentageByBasePay
+    };
+
+    return dto;
+  }
 }

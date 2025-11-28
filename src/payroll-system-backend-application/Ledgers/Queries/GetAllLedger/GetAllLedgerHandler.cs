@@ -15,7 +15,7 @@ public class GetAllLedgerHandler : IRequestHandler<GetAllLedgerRequest, GetAllLe
 
   async ValueTask<GetAllLedgerResponse> IRequestHandler<GetAllLedgerRequest, GetAllLedgerResponse>.Handle(GetAllLedgerRequest request, CancellationToken cancellationToken)
   {
-    var ledgers = await _repository.GetAllAsNoQueryAsync();
+    var ledgers = await _repository.GetAllAsNoTrackingAsync();
 
     var filteredLedgers = ledgers.Where(l =>
       string.IsNullOrEmpty(request.Search) ||

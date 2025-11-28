@@ -27,7 +27,7 @@ public class LedgerRepository : IRepository<Ledger>
     }
   }
 
-  public async Task<IEnumerable<Ledger>> GetAllAsNoQueryAsync()
+  public async Task<IEnumerable<Ledger>> GetAllAsNoTrackingAsync()
   {
     return await Task.FromResult(_context.Ledgers.AsNoTracking());
   }

@@ -20,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Adjustments\Queries\" />
+    <Folder Include="Adjustments\Commands\EditAdjustment\" />
     <Folder Include="Records\Commands\" />
     <Folder Include="Records\Query\" />
   </ItemGroup>
