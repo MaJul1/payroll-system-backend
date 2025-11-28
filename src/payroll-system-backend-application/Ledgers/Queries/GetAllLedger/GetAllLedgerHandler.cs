@@ -16,7 +16,6 @@ public class GetAllLedgerHandler : IRequestHandler<GetAllLedgerRequest, GetAllLe
   async ValueTask<GetAllLedgerResponse> IRequestHandler<GetAllLedgerRequest, GetAllLedgerResponse>.Handle(GetAllLedgerRequest request, CancellationToken cancellationToken)
   {
     var ledgers = await _repository.GetAllAsNoQueryAsync();
-    int totalCount = await _repository.GetCountAsync();
 
     var filteredLedgers = ledgers.Where(l =>
       string.IsNullOrEmpty(request.Search) ||
@@ -25,10 +24,12 @@ public class GetAllLedgerHandler : IRequestHandler<GetAllLedgerRequest, GetAllLe
       l.Id.ToString().Contains(request.Search)
     )
     .OrderBy(r => r.CreationDate)
-    .Skip((request.Page ?? 1 - 1) * 20)
+    .Skip((request.Page - 1 ?? 1 - 1) * 20)
     .Take(20);
 
     var dto = filteredLedgers.Select(l => l.ToDTO());
+    int totalCount = dto.Count();
+
 
     return new GetAllLedgerResponse
     {

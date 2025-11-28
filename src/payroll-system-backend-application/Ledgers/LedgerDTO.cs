@@ -13,4 +13,5 @@ public class LedgerDTO
   public double Deductions { get; set; }
   public double Additions { get; set; }
   public double GrossPay { get; set; }
+  public bool IsArchived {get; set;}
 }
