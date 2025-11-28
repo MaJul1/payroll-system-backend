@@ -14,6 +14,7 @@ public class ApplicationDbContext : DbContext
   public DbSet<Record> Records { get; set; } = null!;
   public DbSet<Adjustment> Adjustments { get; set; } = null!;
   public DbSet<RecordAdjustments> RecordAdjustments { get; set; } = null!;
+  public DbSet<Ledger> Ledgers { get; set; } = null!;
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)
   {

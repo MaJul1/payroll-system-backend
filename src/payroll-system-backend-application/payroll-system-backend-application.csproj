@@ -20,6 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Ledgers\Commands\" />
     <Folder Include="Records\Commands\" />
     <Folder Include="Records\Query\" />
   </ItemGroup>

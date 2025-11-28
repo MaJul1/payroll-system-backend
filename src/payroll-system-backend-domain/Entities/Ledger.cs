@@ -2,7 +2,7 @@ using System;
 
 namespace payroll_system_backend_domain.Entities;
 
-public class Payroll
+public class Ledger
 {
   public int Id { get; set; }
   public string EmployeeId { get; set; } = null!;

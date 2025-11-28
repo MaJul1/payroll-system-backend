@@ -30,9 +30,14 @@ public class RecordRepository : IRecordRepository
     }
   }
 
+  public async Task<IEnumerable<Record>> GetAllAsNoQueryAsync()
+  {
+    return await Task.FromResult(_context.Records.AsNoTracking());
+  }
+
   public async Task<IEnumerable<Record>> GetAllAsync()
   {
-    return _context.Records;
+    return await Task.FromResult(_context.Records);
   }
 
   public async Task<Record?> GetByIdAsync(int id)
