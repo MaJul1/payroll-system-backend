@@ -33,6 +33,11 @@ public class RecordBatchRepository : IRepository<RecordBatch>
     }
   }
 
+  public async Task<bool> ExistsAsync(int id)
+  {
+    return await _context.RecordBatches.AnyAsync(rb => rb.Id == id);
+  }
+
   public async Task<IEnumerable<RecordBatch>> GetAllAsNoTrackingAsync()
   {
     return await Task.FromResult(_context.RecordBatches.AsNoTracking());

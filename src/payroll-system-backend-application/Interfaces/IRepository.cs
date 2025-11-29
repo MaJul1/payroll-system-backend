@@ -11,4 +11,5 @@ public interface IRepository<T>
   Task UpdateAsync(T entity);
   Task DeleteAsync(int id);
   Task<int> GetCountAsync();
+  Task<bool> ExistsAsync(int id);
 }

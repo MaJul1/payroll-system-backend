@@ -1,6 +1,7 @@
 using Mediator;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using payroll_system_backend_application.Records.Commands.CreateRecord;
 using payroll_system_backend_application.Records.Query.GetRecordsByBatchId;
 
 namespace payroll_system_backend_webapi.Controllers
@@ -21,6 +22,14 @@ namespace payroll_system_backend_webapi.Controllers
             var response = await _mediator.Send(request);
 
             return Ok(response);
+        }
+
+        [HttpPost("create-record")]
+        public async Task<IActionResult> CreateRecord([FromBody] CreateRecordRequest request)
+        {
+            await _mediator.Send(request);
+
+            return Ok();
         }
     }
 }

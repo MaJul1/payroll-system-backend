@@ -27,6 +27,11 @@ public class LedgerRepository : IRepository<Ledger>
     }
   }
 
+  public async Task<bool> ExistsAsync(int id)
+  {
+    return await _context.Ledgers.AnyAsync(l => l.Id == id);
+  }
+
   public async Task<IEnumerable<Ledger>> GetAllAsNoTrackingAsync()
   {
     return await Task.FromResult(_context.Ledgers.AsNoTracking());

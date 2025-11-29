@@ -1,4 +1,5 @@
 using System;
+using payroll_system_backend_application.Records.Commands.CreateRecord;
 using payroll_system_backend_application.Records.Query;
 using payroll_system_backend_domain.Entities;
 
@@ -20,6 +21,22 @@ public static class RecordMapper
     };
     
     return dto;
+  }
+
+  public static Record ToRecordEntity(this CreateRecordRequest request)
+  {
+    Record record = new()
+    {
+      EmployeeId = request.EmployeeId,
+      FullName = request.FullName,
+      HoursGarnered = request.HoursGarnered,
+      Late = request.Late,
+      Overtime = request.Overtime,
+      HourlyRate = request.HourlyRate,
+      RecordBatchId = request.RecordBatchId
+    };
+    
+    return record;
   }
 
 }

@@ -31,6 +31,11 @@ public class RecordRepository : IRepository<Record>
     }
   }
 
+  public async Task<bool> ExistsAsync(int id)
+  {
+    return await _context.Records.AnyAsync(r => r.Id == id);
+  }
+
   public async Task<IEnumerable<Record>> GetAllAsNoTrackingAsync()
   {
     return await Task.FromResult(_context.Records.AsNoTracking());

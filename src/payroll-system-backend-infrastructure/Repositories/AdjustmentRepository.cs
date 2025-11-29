@@ -30,6 +30,11 @@ public class AdjustmentRepository : IRepository<Adjustment>
     }
   }
 
+  public async Task<bool> ExistsAsync(int id)
+  {
+    return await _context.Adjustments.AnyAsync(a => a.Id == id);
+  }
+
   public async Task<IEnumerable<Adjustment>> GetAllAsNoTrackingAsync()
   {
     return await Task.FromResult(_context.Adjustments.AsNoTracking().AsEnumerable());
