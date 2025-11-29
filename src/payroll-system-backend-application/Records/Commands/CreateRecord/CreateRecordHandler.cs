@@ -23,10 +23,10 @@ public class CreateRecordHandler : IRequestHandler<CreateRecordRequest>
       throw new Exception("RecordBatch does not exist");
     }
 
-    var record = request.ToRecordEntity();
+    var record = request.ToRecord();
 
     await _recordRepository.AddAsync(record);
-    
+
     return Unit.Value;
   }
 }
