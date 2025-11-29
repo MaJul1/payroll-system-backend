@@ -8,6 +8,7 @@ public class RecordBatch
   public string Name { get; set; } = null!;
   public DateOnly StartDate { get; set; }
   public DateOnly EndDate { get; set; }
+  public DateOnly DateCreated {get; set;}
 
   public ICollection<Record> Records { get; set; } = null!;
 }

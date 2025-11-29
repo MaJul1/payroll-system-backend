@@ -19,8 +19,4 @@
     </PackageReference>
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="RecordBatches\Queries\" />
-  </ItemGroup>
-
 </Project>

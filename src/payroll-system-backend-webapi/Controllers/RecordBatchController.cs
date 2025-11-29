@@ -1,7 +1,7 @@
 using Mediator;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using payroll_system_backend_application.RecordBatches.Commands.RecordBatch;
+using payroll_system_backend_application.RecordBatches.Commands.DeleteRecordBatch;
 using payroll_system_backend_application.RecordBatches.Commands.UpdateRecordBatch;
 
 namespace payroll_system_backend_webapi.Controllers
@@ -27,6 +27,14 @@ namespace payroll_system_backend_webapi.Controllers
 
     [HttpPost("update-record-batch")]
     public async Task<IActionResult> UpdateRecordBatch([FromBody] UpdateRecordBatchRequest request)
+    {
+      await _mediator.Send(request);
+
+      return Ok();
+    }
+
+    [HttpPost("delete-record-batch")]
+    public async Task<IActionResult> DeleteRecordBatch([FromBody] DeleteRecordBatchRequest request)
     {
       await _mediator.Send(request);
 

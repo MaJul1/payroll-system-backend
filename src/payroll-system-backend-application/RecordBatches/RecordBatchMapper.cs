@@ -1,5 +1,5 @@
 using System;
-using payroll_system_backend_application.RecordBatches.Commands.RecordBatch;
+using payroll_system_backend_application.RecordBatches.Commands.DeleteRecordBatch;
 using payroll_system_backend_application.RecordBatches.Commands.UpdateRecordBatch;
 using payroll_system_backend_domain.Entities;
 
