@@ -3,13 +3,13 @@ using Mediator;
 using payroll_system_backend_application.Interfaces;
 using payroll_system_backend_domain.Entities;
 
-namespace payroll_system_backend_application.RecordBatches.Commands.CreateRecordBatch;
+namespace payroll_system_backend_application.RecordBatches.Commands.RecordBatch;
 
 public class CreateRecordBatchHandler : IRequestHandler<CreateRecordBatchRequest>
 {
-  private readonly IRepository<RecordBatch> _repository;
+  private readonly IRepository<payroll_system_backend_domain.Entities.RecordBatch> _repository;
 
-  public CreateRecordBatchHandler(IRepository<RecordBatch> repository)
+  public CreateRecordBatchHandler(IRepository<payroll_system_backend_domain.Entities.RecordBatch> repository)
   {
     _repository = repository;
   }

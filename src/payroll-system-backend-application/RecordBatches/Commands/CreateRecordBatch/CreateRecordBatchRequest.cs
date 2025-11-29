@@ -1,7 +1,7 @@
 using System;
 using Mediator;
 
-namespace payroll_system_backend_application.RecordBatches.Commands.CreateRecordBatch;
+namespace payroll_system_backend_application.RecordBatches.Commands.RecordBatch;
 
 public class CreateRecordBatchRequest : IRequest
 {

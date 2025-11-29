@@ -1,5 +1,6 @@
 using System;
-using payroll_system_backend_application.RecordBatches.Commands.CreateRecordBatch;
+using payroll_system_backend_application.RecordBatches.Commands.RecordBatch;
+using payroll_system_backend_application.RecordBatches.Commands.UpdateRecordBatch;
 using payroll_system_backend_domain.Entities;
 
 namespace payroll_system_backend_application.RecordBatches;
@@ -17,4 +18,17 @@ public static class RecordBatchMapper
 
     return recordBatch;
   } 
+
+  public static RecordBatch ToRecordBatch(this UpdateRecordBatchRequest request)
+  {
+    RecordBatch recordBatch = new()
+    {
+      Id = request.Id,
+      Name = request.Name,
+      StartDate = request.StartDate,
+      EndDate = request.EndDate
+    };
+
+    return recordBatch;
+  }
 }
