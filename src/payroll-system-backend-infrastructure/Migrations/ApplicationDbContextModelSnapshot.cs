@@ -154,6 +154,9 @@ namespace payroll_system_backend_infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateOnly>("DateCreated")
+                        .HasColumnType("date");
+
                     b.Property<DateOnly>("EndDate")
                         .HasColumnType("date");
 
