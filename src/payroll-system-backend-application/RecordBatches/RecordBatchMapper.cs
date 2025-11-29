@@ -13,7 +13,8 @@ public static class RecordBatchMapper
     {
       Name = request.Name,
       StartDate = request.StartDate,
-      EndDate = request.EndDate
+      EndDate = request.EndDate,
+      DateCreated = DateOnly.FromDateTime(DateTime.UtcNow)
     };
 
     return recordBatch;
@@ -30,5 +31,19 @@ public static class RecordBatchMapper
     };
 
     return recordBatch;
+  }
+
+  public static RecordBatchDTO ToRecordBatchDTO(this RecordBatch recordBatch)
+  {
+    RecordBatchDTO recordBatchDTO = new()
+    {
+      Id = recordBatch.Id,
+      Name = recordBatch.Name,
+      StartDate = recordBatch.StartDate,
+      EndDate = recordBatch.EndDate,
+      DateCreated = recordBatch.DateCreated
+    };
+
+    return recordBatchDTO;
   }
 }

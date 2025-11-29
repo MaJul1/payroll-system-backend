@@ -15,5 +15,5 @@ public class GetAllRecordBatchResponse
   public int OldestYear { get; set; }
   public int CurrentPage { get; set; }
   public int MaximumPage { get; set; }
-  public IEnumerable<RecordBatch> Record { get; set; } = null!;
+  public IEnumerable<RecordBatchDTO> Record { get; set; } = null!;
 }
