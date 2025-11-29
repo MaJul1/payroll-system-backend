@@ -1,0 +1,26 @@
+using Mediator;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using payroll_system_backend_application.Records.Query.GetRecordsByBatchId;
+
+namespace payroll_system_backend_webapi.Controllers
+{
+    [Route("api/private/record")]
+    [ApiController]
+    public class RecordController : ControllerBase
+    {
+        private readonly IMediator _mediator;
+        public RecordController(IMediator mediator)
+        {
+            _mediator = mediator;
+        }
+
+        [HttpGet("get-records-by-batch-id")]
+        public async Task<IActionResult> GetRecordsByBatchId([FromQuery] GetRecordsByBatchIdRequest request)
+        {
+            var response = await _mediator.Send(request);
+
+            return Ok(response);
+        }
+    }
+}

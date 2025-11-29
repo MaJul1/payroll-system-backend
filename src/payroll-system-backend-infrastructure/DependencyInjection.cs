@@ -18,6 +18,7 @@ public static class DependencyInjection
     services.AddScoped<IRepository<Record>, RecordRepository>();
     services.AddScoped<IRepository<Ledger>, LedgerRepository>();
     services.AddScoped<IRepository<Adjustment>, AdjustmentRepository>();
+    services.AddScoped<IRepository<RecordBatch>, RecordBatchRepository>();
 
     services.AddDbContext<ApplicationDbContext>(context =>
     {
