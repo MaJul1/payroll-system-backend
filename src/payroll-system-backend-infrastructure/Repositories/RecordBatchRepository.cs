@@ -50,7 +50,11 @@ public class RecordBatchRepository : IRepository<RecordBatch>
 
   public async Task<RecordBatch?> GetByIdAsync(int id)
   {
-    return await _context.RecordBatches.Include(rb => rb.Records).FirstOrDefaultAsync(rb => rb.Id == id);
+    return await _context.RecordBatches
+      .Include(rb => rb.Records)
+      .ThenInclude(r => r.Adjustments)
+      .AsSplitQuery()
+      .FirstOrDefaultAsync(rb => rb.Id == id);
   }
 
   public async Task<int> GetCountAsync()
