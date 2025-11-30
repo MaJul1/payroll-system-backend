@@ -45,7 +45,7 @@ namespace payroll_system_backend_webapi.Controllers
     }
 
     [HttpGet("get-all-record-batch")]
-    public async Task<IActionResult> GetAllRecordBatch([FromQuery] GetAllRecordBatchRequest request)
+    public async Task<ActionResult<GetAllRecordBatchResponse>> GetAllRecordBatch([FromQuery] GetAllRecordBatchRequest request)
     {
       var response = await _mediator.Send(request);
 
@@ -53,7 +53,7 @@ namespace payroll_system_backend_webapi.Controllers
     }
 
     [HttpGet("get-record-batch-by-id")]
-    public async Task<IActionResult> GetRecordBatchById([FromQuery] GetRecordBatchByIdRequest request)
+    public async Task<ActionResult<GetRecordBatchByIdResponse>> GetRecordBatchById([FromQuery] GetRecordBatchByIdRequest request)
     {
       var response = await _mediator.Send(request);
 

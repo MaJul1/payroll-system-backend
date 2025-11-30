@@ -2,6 +2,7 @@ using System;
 using payroll_system_backend_application.RecordBatches.Commands.DeleteRecordBatch;
 using payroll_system_backend_application.RecordBatches.Commands.UpdateRecordBatch;
 using payroll_system_backend_domain.Entities;
+using payroll_system_backend_domain.Enums;
 
 namespace payroll_system_backend_application.RecordBatches;
 
@@ -14,7 +15,8 @@ public static class RecordBatchMapper
       Name = request.Name,
       StartDate = request.StartDate,
       EndDate = request.EndDate,
-      DateCreated = DateOnly.FromDateTime(DateTime.UtcNow)
+      DateCreated = DateOnly.FromDateTime(DateTime.UtcNow),
+      Status = RecordBatchStatusType.PROCESSING
     };
 
     return recordBatch;
@@ -27,7 +29,8 @@ public static class RecordBatchMapper
       Id = request.Id,
       Name = request.Name,
       StartDate = request.StartDate,
-      EndDate = request.EndDate
+      EndDate = request.EndDate,
+      Status = request.Status
     };
 
     return recordBatch;
@@ -41,7 +44,8 @@ public static class RecordBatchMapper
       Name = recordBatch.Name,
       StartDate = recordBatch.StartDate,
       EndDate = recordBatch.EndDate,
-      DateCreated = recordBatch.DateCreated
+      DateCreated = recordBatch.DateCreated,
+      Status = recordBatch.Status
     };
 
     return recordBatchDTO;

@@ -89,11 +89,11 @@ public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBa
   private double CalculateAdditions(Record record, double basePay)
   {
     double totalFixed = record.Adjustments
-        .Where(a => a.Type == AdjustmentType.Additions)
+        .Where(a => a.Type == AdjustmentType.ADDITIONS)
         .Sum(a => a.Amount);
 
     double totalPercentage = record.Adjustments
-        .Where(a => a.Type == AdjustmentType.Additions)
+        .Where(a => a.Type == AdjustmentType.ADDITIONS)
         .Sum(a => a.PercentageByBasePay * basePay / 100);
 
     return totalFixed + totalPercentage;
@@ -107,11 +107,11 @@ public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBa
   private double CalculateDeductions(Record record, double basePay)
   {
     double totalFixed = record.Adjustments
-        .Where(a => a.Type == AdjustmentType.Deductions)
+        .Where(a => a.Type == AdjustmentType.DEDUCTIONS)
         .Sum(a => a.Amount);
 
     double totalPercentage = record.Adjustments
-        .Where(a => a.Type == AdjustmentType.Deductions)
+        .Where(a => a.Type == AdjustmentType.DEDUCTIONS)
         .Sum(a => a.PercentageByBasePay * basePay / 100);
 
     return totalFixed + totalPercentage;
