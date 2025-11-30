@@ -52,10 +52,11 @@ public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBa
     {
       double basePay = CalculateBasePay(record);
       double overtimePay = CalculateOvertimePay(record);
+      double lateDeduction = CalculateLateDeduction(record);
       double additions = CalculateAdditions(record, basePay);
       double deductions = CalculateDeductions(record, basePay);
       double grossPay = basePay + overtimePay + additions;
-      double netPay = grossPay - deductions;
+      double netPay = grossPay - lateDeduction - deductions;
 
       ledgers.Add(new Ledger
       {
@@ -73,6 +74,11 @@ public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBa
     }
 
     return ledgers;
+  }
+
+  private double CalculateLateDeduction(Record record)
+  {
+    return record.Late * record.HourlyRate;
   }
 
   private double CalculateOvertimePay(Record record)
