@@ -27,7 +27,9 @@ public class GetAlldjustmentsWithOptionsHandler : IRequestHandler<GetAllAdjustme
         .Take(20);
 
       
-      var dto = paginatedAdjustments.Select(a => a.ToDTO());
+      var dto = paginatedAdjustments
+        .Select(a => a.ToDTO())
+        .OrderByDescending(a => a.Id);
 
       return new GetAllAdjustmentsWithOptionsResponse
       {

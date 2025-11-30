@@ -46,7 +46,10 @@ public class GetAllRecordBatchHandler : IRequestHandler<GetAllRecordBatchRequest
       .Take(pageSize)
       .ToList();
     
-    var dtos = pagedRecordBatches.Select(rb => rb.ToRecordBatchDTO());
+    var dtos = pagedRecordBatches
+      .Select(rb => rb.ToRecordBatchDTO())
+      .OrderBy(s => s.Status)
+      .OrderByDescending(d => d.Id);
 
     return new GetAllRecordBatchResponse
     {

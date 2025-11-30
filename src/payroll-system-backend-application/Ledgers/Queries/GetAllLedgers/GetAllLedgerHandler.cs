@@ -30,7 +30,9 @@ public class GetAllLedgersHandler : IRequestHandler<GetAllLedgersRequest, GetAll
     .Skip(((request.Page ?? 1) - 1) * 20)
     .Take(20);
 
-    var dto = paginatedLedgers.Select(l => l.ToDTO());
+    var dto = paginatedLedgers
+      .Select(l => l.ToDTO())
+      .OrderByDescending(l => l.Id);
     int totalCount = filteredLedgers.Count();
 
     return new GetAllLedgersResponse

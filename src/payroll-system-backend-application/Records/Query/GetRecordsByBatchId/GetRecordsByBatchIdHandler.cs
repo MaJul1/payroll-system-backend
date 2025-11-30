@@ -24,8 +24,7 @@ public class GetRecordsByBatchIdHandler : IRequestHandler<GetRecordsByBatchIdReq
     var filteredRecords = records
       .Where(r => string.IsNullOrEmpty(request.Search) 
       || r.FullName.Contains(request.Search, StringComparison.OrdinalIgnoreCase) 
-      || r.EmployeeId.Contains(request.Search, StringComparison.OrdinalIgnoreCase))
-      .OrderBy(r => r.Id);
+      || r.EmployeeId.Contains(request.Search, StringComparison.OrdinalIgnoreCase));
     
     int totalRecords = filteredRecords.Count();
 
@@ -34,7 +33,8 @@ public class GetRecordsByBatchIdHandler : IRequestHandler<GetRecordsByBatchIdReq
       .Take(20);
     
     var recordDTOs = paginatedRecords
-      .Select(r => r.ToRecordDTO());
+      .Select(r => r.ToRecordDTO())
+      .OrderByDescending(r => r.Id);
 
     return new GetRecordsByBatchIdResponse
     {

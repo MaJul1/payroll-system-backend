@@ -10,18 +10,15 @@ namespace payroll_system_backend_application.RecordBatches.Commands.ProcessRecor
 public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBatchToLedgerRequest>
 {
   private readonly IRepository<RecordBatch> _recordBatchRepository;
-  private readonly IRepository<Ledger> _ledgerRepository;
   private readonly ILedgerService _ledgerService;
 
   public ProcessRecordBatchToLedgerHandler
   (
     IRepository<RecordBatch> recordBatchRepository,
-    IRepository<Ledger> ledgerRepository,
     ILedgerService ledgerService
     )
   {
     _recordBatchRepository = recordBatchRepository;
-    _ledgerRepository = ledgerRepository;
     _ledgerService = ledgerService;
   }
 
@@ -40,6 +37,10 @@ public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBa
     List<Ledger> processedLedgers = ProcessRecords(records, recordBatch);
 
     await _ledgerService.AddLedgersAsync(processedLedgers);
+
+    recordBatch.Status = RecordBatchStatusType.ADDED;
+
+    await _recordBatchRepository.UpdateAsync(recordBatch);
 
     return Unit.Value;
   }

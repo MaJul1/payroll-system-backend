@@ -17,7 +17,9 @@ public class GetAllAdjustmentsHandler : IRequestHandler<GetAllAdjustmentsRequest
   {
     var adjustments = await _repository.GetAllAsNoTrackingAsync();
 
-    var dto = adjustments.Select(a => a.ToDTO());
+    var dto = adjustments
+      .Select(a => a.ToDTO())
+      .OrderByDescending(d => d.Id);
 
     return new GetAllAdjustmentsResponse
     {
