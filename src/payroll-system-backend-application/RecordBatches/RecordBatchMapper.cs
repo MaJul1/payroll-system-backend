@@ -13,9 +13,9 @@ public static class RecordBatchMapper
     RecordBatch recordBatch = new()
     {
       Name = request.Name,
-      StartDate = DateOnly.FromDateTime(request.StartDate),
-      EndDate = DateOnly.FromDateTime(request.EndDate),
-      DateCreated = DateOnly.FromDateTime(DateTime.UtcNow),
+      StartDate = request.StartDate,
+      EndDate = request.EndDate,
+      DateCreated = DateTime.UtcNow,
       Status = RecordBatchStatusType.PROCESSING
     };
 
@@ -42,9 +42,9 @@ public static class RecordBatchMapper
     {
       Id = recordBatch.Id,
       Name = recordBatch.Name,
-      StartDate = recordBatch.StartDate,
-      EndDate = recordBatch.EndDate,
-      DateCreated = recordBatch.DateCreated,
+      StartDate = recordBatch.StartDate.ToUniversalTime(),
+      EndDate = recordBatch.EndDate.ToUniversalTime(),
+      DateCreated = recordBatch.DateCreated.ToUniversalTime(),
       Status = recordBatch.Status,
       RecordCount = recordBatch.Records.Count
     };

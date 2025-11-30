@@ -30,6 +30,7 @@ public class UpdateRecordHandler : IRequestHandler<UpdateRecordRequest>
       }
       adjustments.Add(adjustment);
     }
+    
     record.Adjustments = adjustments;
 
     await _repository.UpdateAsync(record);

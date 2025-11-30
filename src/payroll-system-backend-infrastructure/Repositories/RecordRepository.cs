@@ -64,7 +64,12 @@ public class RecordRepository : IRepository<Record>
 
   public async Task UpdateAsync(Record entity)
   {
-    var record = await _context.Records.FindAsync(entity.Id);
+    var record = await _context.Records
+    .Include(r => r.Adjustments)
+    .FirstOrDefaultAsync(r => r.Id == entity.Id) 
+    ?? throw new ArgumentNullException("Unable to find record");
+
+    record.Adjustments.Clear();
     if (record != null)
     {
       record.EmployeeId = entity.EmployeeId;

@@ -7,9 +7,9 @@ public class RecordBatch
 {
   public int Id { get; set; }
   public string Name { get; set; } = null!;
-  public DateOnly StartDate { get; set; }
-  public DateOnly EndDate { get; set; }
-  public DateOnly DateCreated {get; set;}
+  public DateTime StartDate { get; set; }
+  public DateTime EndDate { get; set; }
+  public DateTime DateCreated {get; set;}
   public RecordBatchStatusType Status {get; set;}
 
   public ICollection<Record> Records { get; set; } = null!;
