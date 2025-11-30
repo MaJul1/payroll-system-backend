@@ -1,6 +1,6 @@
 using System;
 
-namespace payroll_system_backend_application.Records.Query;
+namespace payroll_system_backend_application.Records;
 
 public class RecordDTO
 {
@@ -11,4 +11,5 @@ public class RecordDTO
   public double Late { get; set; }
   public double Overtime { get; set; }
   public double HourlyRate { get; set; }
+  public int[] AdjustmentsId {get; set;} = null!;
 }

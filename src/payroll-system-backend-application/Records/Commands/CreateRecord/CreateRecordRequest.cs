@@ -15,4 +15,5 @@ public class CreateRecordRequest : IRequest
   
   [Required]
   public int RecordBatchId { get; set; }
+  public int[] AdjustmentId {get; set;} = null!;
 }

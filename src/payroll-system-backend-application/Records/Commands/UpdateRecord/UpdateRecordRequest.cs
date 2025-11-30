@@ -12,5 +12,6 @@ public class UpdateRecordRequest : IRequest
   public double Late { get; set; }
   public double Overtime { get; set; }
   public double HourlyRate { get; set; }
+  public int[] AdjustmentId {get; set;} = null!;
 
 }
