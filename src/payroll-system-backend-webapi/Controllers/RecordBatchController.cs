@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using payroll_system_backend_application.RecordBatches.Commands.DeleteRecordBatch;
 using payroll_system_backend_application.RecordBatches.Commands.UpdateRecordBatch;
 using payroll_system_backend_application.RecordBatches.Queries.GetAllRecordBatch;
+using payroll_system_backend_application.RecordBatches.Queries.GetRecordBatchById;
 
 namespace payroll_system_backend_webapi.Controllers
 {
@@ -44,6 +45,14 @@ namespace payroll_system_backend_webapi.Controllers
 
     [HttpGet("get-all-record-batch")]
     public async Task<IActionResult> GetAllRecordBatch([FromQuery] GetAllRecordBatchRequest request)
+    {
+      var response = await _mediator.Send(request);
+
+      return Ok(response);
+    }
+
+    [HttpGet("get-record-batch-by-id")]
+    public async Task<IActionResult> GetRecordBatchById([FromQuery] GetRecordBatchByIdRequest request)
     {
       var response = await _mediator.Send(request);
 
