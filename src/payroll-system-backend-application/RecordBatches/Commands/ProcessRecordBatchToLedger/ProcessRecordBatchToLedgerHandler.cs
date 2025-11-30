@@ -55,8 +55,10 @@ public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBa
       double lateDeduction = CalculateLateDeduction(record);
       double additions = CalculateAdditions(record, basePay);
       double deductions = CalculateDeductions(record, basePay);
-      double grossPay = basePay + overtimePay + additions;
-      double netPay = grossPay - lateDeduction - deductions;
+      double totalDeduction = lateDeduction + deductions;
+      double totalAddition = overtimePay + additions;
+      double grossPay = basePay + totalAddition;
+      double netPay = grossPay - totalDeduction;
 
       ledgers.Add(new Ledger
       {
@@ -65,8 +67,8 @@ public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBa
         StartDate = batch.StartDate,
         EndDate = batch.EndDate,
         CreationDate = DateTime.UtcNow, // prefer UTC
-        Additions = additions,
-        Deductions = deductions,
+        Additions = totalAddition,
+        Deductions = totalDeduction,
         GrossPay = grossPay,
         NetPay = netPay,
         IsArchived = false
