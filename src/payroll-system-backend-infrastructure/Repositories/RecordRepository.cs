@@ -73,6 +73,7 @@ public class RecordRepository : IRepository<Record>
       record.Late = entity.Late;
       record.Overtime = entity.Overtime;
       record.HourlyRate = entity.HourlyRate;
+      record.Adjustments = entity.Adjustments;
 
       await _context.SaveChangesAsync();
     }

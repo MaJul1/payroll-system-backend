@@ -19,7 +19,7 @@ namespace payroll_system_backend_webapi.Controllers
         }
 
         [HttpGet("get-records-by-batch-id")]
-        public async Task<IActionResult> GetRecordsByBatchId([FromQuery] GetRecordsByBatchIdRequest request)
+        public async Task<ActionResult<GetRecordsByBatchIdResponse>> GetRecordsByBatchId([FromQuery] GetRecordsByBatchIdRequest request)
         {
             var response = await _mediator.Send(request);
 

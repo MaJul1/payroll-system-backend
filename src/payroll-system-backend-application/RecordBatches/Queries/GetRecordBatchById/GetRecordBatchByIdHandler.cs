@@ -5,7 +5,7 @@ using payroll_system_backend_domain.Entities;
 
 namespace payroll_system_backend_application.RecordBatches.Queries.GetRecordBatchById;
 
-public class GetRecordBatchByIdHandler : IRequestHandler<GetRecordBatchByIdRequest, GetRecordBatchByIdResponse>
+public class GetRecordBatchByIdHandler : IRequestHandler<GetRecordBatchByIdRequest, RecordBatchDTO>
 {
   private readonly IRepository<RecordBatch> _repository;
 
@@ -14,17 +14,11 @@ public class GetRecordBatchByIdHandler : IRequestHandler<GetRecordBatchByIdReque
     _repository = repository;
   }
 
-  public async ValueTask<GetRecordBatchByIdResponse> Handle(GetRecordBatchByIdRequest request, CancellationToken cancellationToken)
+  public async ValueTask<RecordBatchDTO> Handle(GetRecordBatchByIdRequest request, CancellationToken cancellationToken)
   {
     var recordBatch = await _repository.GetByIdAsync(request.RecordBatchId)
-      ?? throw new ArgumentNullException($"Unable to find record batch with an ID of {request.RecordBatchId}");;
-    
-    var dto = recordBatch.ToRecordBatchDTO();
+      ?? throw new ArgumentNullException($"Unable to find record batch with an ID of {request.RecordBatchId}");
 
-    return new GetRecordBatchByIdResponse()
-    {
-      RecordCount = recordBatch.Records.Count,
-      Dto = dto
-    };
+    return recordBatch.ToRecordBatchDTO();
   }
 }

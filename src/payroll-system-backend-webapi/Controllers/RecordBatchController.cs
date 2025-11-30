@@ -1,6 +1,7 @@
 using Mediator;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using payroll_system_backend_application.RecordBatches;
 using payroll_system_backend_application.RecordBatches.Commands.DeleteRecordBatch;
 using payroll_system_backend_application.RecordBatches.Commands.ProcessRecordBatchToLedger;
 using payroll_system_backend_application.RecordBatches.Commands.UpdateRecordBatch;
@@ -53,7 +54,7 @@ namespace payroll_system_backend_webapi.Controllers
     }
 
     [HttpGet("get-record-batch-by-id")]
-    public async Task<ActionResult<GetRecordBatchByIdResponse>> GetRecordBatchById([FromQuery] GetRecordBatchByIdRequest request)
+    public async Task<ActionResult<RecordBatchDTO>> GetRecordBatchById([FromQuery] GetRecordBatchByIdRequest request)
     {
       var response = await _mediator.Send(request);
 
