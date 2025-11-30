@@ -13,8 +13,8 @@ public static class RecordBatchMapper
     RecordBatch recordBatch = new()
     {
       Name = request.Name,
-      StartDate = request.StartDate,
-      EndDate = request.EndDate,
+      StartDate = DateOnly.FromDateTime(request.StartDate),
+      EndDate = DateOnly.FromDateTime(request.EndDate),
       DateCreated = DateOnly.FromDateTime(DateTime.UtcNow),
       Status = RecordBatchStatusType.PROCESSING
     };

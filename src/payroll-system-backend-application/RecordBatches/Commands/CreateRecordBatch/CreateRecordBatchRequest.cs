@@ -6,6 +6,6 @@ namespace payroll_system_backend_application.RecordBatches.Commands.DeleteRecord
 public class CreateRecordBatchRequest : IRequest
 {
   public string Name { get; set; } = null!;
-  public DateOnly StartDate { get; set; }
-  public DateOnly EndDate { get; set; }
+  public DateTime StartDate { get; set; }
+  public DateTime EndDate { get; set; }
 }
