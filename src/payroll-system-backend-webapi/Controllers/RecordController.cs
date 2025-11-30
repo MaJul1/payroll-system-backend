@@ -1,4 +1,5 @@
 using Mediator;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using payroll_system_backend_application.Records.Commands.CreateRecord;
@@ -10,6 +11,7 @@ namespace payroll_system_backend_webapi.Controllers
 {
     [Route("api/private/record")]
     [ApiController]
+    [Authorize]
     public class RecordController : ControllerBase
     {
         private readonly IMediator _mediator;

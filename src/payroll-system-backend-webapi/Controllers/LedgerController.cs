@@ -1,5 +1,6 @@
 using System.Threading.Tasks;
 using Mediator;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using payroll_system_backend_application.Ledgers.Commands;
@@ -10,6 +11,7 @@ namespace payroll_system_backend_webapi.Controllers
 {
     [Route("api/private/ledger")]
     [ApiController]
+    [Authorize]
     public class LedgerController : ControllerBase
     {
         private readonly ILogger<LedgerController> _logger;

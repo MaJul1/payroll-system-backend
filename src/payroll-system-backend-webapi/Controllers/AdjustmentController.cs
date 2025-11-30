@@ -1,4 +1,5 @@
 using Mediator;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using payroll_system_backend_application.Adjustments.Commands;
@@ -11,6 +12,7 @@ namespace payroll_system_backend_webapi.Controllers
 {
     [Route("api/private/adjustment")]
     [ApiController]
+    [Authorize]
     public class AdjustmentController : ControllerBase
     {
         private readonly IMediator _mediator;

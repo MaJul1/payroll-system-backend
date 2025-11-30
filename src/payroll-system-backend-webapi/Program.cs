@@ -1,6 +1,5 @@
 using System.Text;
 using Azure.Identity;
-using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using payroll_system_backend_application;
