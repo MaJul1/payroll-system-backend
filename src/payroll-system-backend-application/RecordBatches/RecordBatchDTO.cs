@@ -11,4 +11,5 @@ public class RecordBatchDTO
   public DateOnly EndDate { get; set; }
   public DateOnly DateCreated {get; set;}
   public RecordBatchStatusType Status {get; set;}
+  public int RecordCount {get; set;}
 }

@@ -40,12 +40,12 @@ public class RecordBatchRepository : IRepository<RecordBatch>
 
   public async Task<IEnumerable<RecordBatch>> GetAllAsNoTrackingAsync()
   {
-    return await Task.FromResult(_context.RecordBatches.AsNoTracking());
+    return await Task.FromResult(_context.RecordBatches.Include(r=> r.Records).AsNoTracking());
   }
 
   public async Task<IEnumerable<RecordBatch>> GetAllAsync()
   {
-    return await Task.FromResult(_context.RecordBatches);
+    return await Task.FromResult(_context.RecordBatches.Include(r=> r.Records));
   }
 
   public async Task<RecordBatch?> GetByIdAsync(int id)

@@ -45,7 +45,8 @@ public static class RecordBatchMapper
       StartDate = recordBatch.StartDate,
       EndDate = recordBatch.EndDate,
       DateCreated = recordBatch.DateCreated,
-      Status = recordBatch.Status
+      Status = recordBatch.Status,
+      RecordCount = recordBatch.Records.Count
     };
 
     return recordBatchDTO;
