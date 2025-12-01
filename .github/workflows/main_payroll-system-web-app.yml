@@ -24,7 +24,7 @@ jobs:
         run: dotnet build --configuration Release
 
       - name: Publish web app
-        run: dotnet publish ./YOUR_WEB_PROJECT_PATH/YourWebApp.csproj -c Release -o ${{env.DOTNET_ROOT}}/myapp
+        run: dotnet publish .\src\payroll-system-backend-webapi\payroll-system-backend-webapi.csproj -c Release -o ${{env.DOTNET_ROOT}}/myapp
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
