@@ -8,11 +8,12 @@ using payroll_system_backend_application.Adjustments.Commands.EditAdjustment;
 using payroll_system_backend_application.Adjustments.Queries.GetAllAdjustments;
 using payroll_system_backend_application.Adjustments.Queries.GetAllAdjustmentsWithOptions;
 
-namespace payroll_system_backend_webapi.Controllers
+namespace payroll_system_backend_webapi.Controllers.Private
 {
     [Route("api/private/adjustment")]
     [ApiController]
     [Authorize]
+    [EndpointGroupName("private")]
     public class AdjustmentController : ControllerBase
     {
         private readonly IMediator _mediator;

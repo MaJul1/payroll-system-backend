@@ -9,11 +9,12 @@ using payroll_system_backend_application.RecordBatches.Commands.UpdateRecordBatc
 using payroll_system_backend_application.RecordBatches.Queries.GetAllRecordBatch;
 using payroll_system_backend_application.RecordBatches.Queries.GetRecordBatchById;
 
-namespace payroll_system_backend_webapi.Controllers
+namespace payroll_system_backend_webapi.Controllers.Private
 {
     [Route("api/private/record-batch")]
     [ApiController]
     [Authorize]
+    [EndpointGroupName("private")]
     public class RecordBatchController : ControllerBase
   {
     private readonly IMediator _mediator;

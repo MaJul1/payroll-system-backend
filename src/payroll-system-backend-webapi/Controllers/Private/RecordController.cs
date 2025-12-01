@@ -7,11 +7,12 @@ using payroll_system_backend_application.Records.Commands.DeleteRecord;
 using payroll_system_backend_application.Records.Commands.UpdateRecord;
 using payroll_system_backend_application.Records.Query.GetRecordsByBatchId;
 
-namespace payroll_system_backend_webapi.Controllers
+namespace payroll_system_backend_webapi.Controllers.Private
 {
     [Route("api/private/record")]
     [ApiController]
     [Authorize]
+    [EndpointGroupName("private")]
     public class RecordController : ControllerBase
     {
         private readonly IMediator _mediator;

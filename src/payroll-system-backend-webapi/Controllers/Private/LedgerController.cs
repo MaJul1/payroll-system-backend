@@ -7,11 +7,12 @@ using payroll_system_backend_application.Ledgers.Commands;
 using payroll_system_backend_application.Ledgers.Commands.UnarchiveRecord;
 using payroll_system_backend_application.Ledgers.Queries.GetAllLedgers;
 
-namespace payroll_system_backend_webapi.Controllers
+namespace payroll_system_backend_webapi.Controllers.Private
 {
     [Route("api/private/ledger")]
     [ApiController]
     [Authorize]
+    [EndpointGroupName("private")]
     public class LedgerController : ControllerBase
     {
         private readonly ILogger<LedgerController> _logger;

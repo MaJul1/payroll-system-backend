@@ -4,10 +4,11 @@ using Microsoft.AspNetCore.Mvc;
 using payroll_system_backend_webapi.Authentication;
 using payroll_system_backend_webapi.Authentication.DTO;
 
-namespace payroll_system_backend_webapi.Controllers
+namespace payroll_system_backend_webapi.Controllers.Private
 {
     [Route("api/auth")]
     [ApiController]
+    [EndpointGroupName("private")]
     public class AuthenticationController : ControllerBase
     {
         private readonly IAuthenticationService _authenticationService;

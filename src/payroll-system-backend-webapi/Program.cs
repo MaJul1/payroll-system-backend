@@ -12,7 +12,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi("public");
+builder.Services.AddOpenApi("private");
+
 builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
@@ -66,7 +68,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.UseSwaggerUI(options =>
     {
-        options.SwaggerEndpoint("/openapi/v1.json", "swagger");
+        options.SwaggerEndpoint("/openapi/private.json", "private");
+        options.SwaggerEndpoint("/openapi/public.json", "public");
     });
 }
 
