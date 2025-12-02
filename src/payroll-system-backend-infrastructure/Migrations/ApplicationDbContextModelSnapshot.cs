@@ -134,6 +134,9 @@ namespace payroll_system_backend_infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<double>("Holiday")
+                        .HasColumnType("float");
+
                     b.Property<double>("HourlyRate")
                         .HasColumnType("float");
 
