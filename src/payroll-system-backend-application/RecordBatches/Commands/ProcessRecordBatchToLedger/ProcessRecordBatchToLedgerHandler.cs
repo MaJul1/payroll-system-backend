@@ -51,6 +51,8 @@ public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBa
 
     foreach (var record in records)
     {
+      List<ImmutableAdjustment> immutableAdjustments = [];
+
       double basePay = CalculateBasePay(record);
       double overtimePay = CalculateOvertimePay(record);
       double lateDeduction = CalculateLateDeduction(record);
@@ -61,35 +63,69 @@ public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBa
       double grossPay = basePay + totalAddition;
       double netPay = grossPay - totalDeduction;
 
+      foreach(var adjustment in record.Adjustments)
+      {
+        double amount = CalculateIndividualAdjustment(adjustment, basePay);
+        immutableAdjustments.Add(
+          new ImmutableAdjustment()
+          {
+            Name = adjustment.Name,
+            Amount = amount,
+            AdjustmentType = adjustment.Type
+          }
+        );
+      }
+
+      immutableAdjustments.Add(new ImmutableAdjustment()
+      {
+        Name = "Overtime Pay",
+        Amount = overtimePay,
+        AdjustmentType = AdjustmentType.ADDITIONS
+      });
+
+      immutableAdjustments.Add(new ImmutableAdjustment()
+      {
+        Name = "Overtime Pay",
+        Amount = overtimePay,
+        AdjustmentType = AdjustmentType.DEDUCTIONS
+      });
+
       ledgers.Add(new Ledger
       {
         EmployeeId = record.EmployeeId,
         FullName = record.FullName,
         StartDate = batch.StartDate,
         EndDate = batch.EndDate,
-        CreationDate = DateTime.UtcNow, // prefer UTC
-        Additions = totalAddition,
-        Deductions = totalDeduction,
+        CreationDate = DateTime.UtcNow,
+        BasePay = basePay,
         GrossPay = grossPay,
         NetPay = netPay,
-        IsArchived = false
+        IsArchived = false,
+        ImmutableAdjustments = immutableAdjustments
       });
     }
 
     return ledgers;
   }
 
-  private double CalculateLateDeduction(Record record)
+  private static double CalculateIndividualAdjustment(Adjustment adjustment, double basePay)
+  {
+    double totalPercentage = adjustment.PercentageByBasePay * basePay / 100;
+
+    return totalPercentage + adjustment.Amount;
+  }
+
+  private static double CalculateLateDeduction(Record record)
   {
     return record.Late * record.HourlyRate;
   }
 
-  private double CalculateOvertimePay(Record record)
+  private static double CalculateOvertimePay(Record record)
   {
     return record.Overtime * record.HourlyRate * 1.5;
   }
 
-  private double CalculateAdditions(Record record, double basePay)
+  private static double CalculateAdditions(Record record, double basePay)
   {
     double totalFixed = record.Adjustments
         .Where(a => a.Type == AdjustmentType.ADDITIONS)
@@ -107,7 +143,7 @@ public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBa
     return record.HoursGarnered * record.HourlyRate;
   }
 
-  private double CalculateDeductions(Record record, double basePay)
+  private static double CalculateDeductions(Record record, double basePay)
   {
     double totalFixed = record.Adjustments
         .Where(a => a.Type == AdjustmentType.DEDUCTIONS)

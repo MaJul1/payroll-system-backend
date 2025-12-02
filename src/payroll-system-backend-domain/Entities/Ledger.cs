@@ -11,9 +11,9 @@ public class Ledger
   public DateTime StartDate { get; set; }
   public DateTime EndDate { get; set; }
   public DateTime CreationDate { get; set; }
-  public double Deductions { get; set; }
-  public double Additions { get; set; }
+  public double BasePay { get; set; }
   public double GrossPay { get; set; }
   public double NetPay {get; set;}
   public bool IsArchived {get; set;}
+  public ICollection<ImmutableAdjustment> ImmutableAdjustments {get; set;} = null!;
 }
