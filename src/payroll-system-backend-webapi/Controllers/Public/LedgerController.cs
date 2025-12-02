@@ -9,7 +9,6 @@ namespace payroll_system_backend_webapi.Controllers.Public
   [Route("api/public/ledger")]
   [ApiController]
   [EndpointGroupName("public")]
-  [TypeFilter(typeof(PublicAuthorization))]
   public class LedgerController : ControllerBase
   {
     private IMediator _mediator;
