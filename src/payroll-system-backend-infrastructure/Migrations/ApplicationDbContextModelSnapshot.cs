@@ -48,6 +48,34 @@ namespace payroll_system_backend_infrastructure.Migrations
                     b.ToTable("Adjustments");
                 });
 
+            modelBuilder.Entity("payroll_system_backend_domain.Entities.ImmutableAdjustment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AdjustmentType")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Amount")
+                        .HasColumnType("float");
+
+                    b.Property<int>("LedgerId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LedgerId");
+
+                    b.ToTable("ImmutableAdjustments");
+                });
+
             modelBuilder.Entity("payroll_system_backend_domain.Entities.Ledger", b =>
                 {
                     b.Property<int>("Id")
@@ -56,14 +84,11 @@ namespace payroll_system_backend_infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<double>("Additions")
+                    b.Property<double>("BasePay")
                         .HasColumnType("float");
 
                     b.Property<DateTime>("CreationDate")
                         .HasColumnType("datetime2");
-
-                    b.Property<double>("Deductions")
-                        .HasColumnType("float");
 
                     b.Property<string>("EmployeeId")
                         .IsRequired()
@@ -175,6 +200,17 @@ namespace payroll_system_backend_infrastructure.Migrations
                     b.ToTable("RecordBatches");
                 });
 
+            modelBuilder.Entity("payroll_system_backend_domain.Entities.ImmutableAdjustment", b =>
+                {
+                    b.HasOne("payroll_system_backend_domain.Entities.Ledger", "Ledger")
+                        .WithMany("ImmutableAdjustments")
+                        .HasForeignKey("LedgerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Ledger");
+                });
+
             modelBuilder.Entity("payroll_system_backend_domain.Entities.Record", b =>
                 {
                     b.HasOne("payroll_system_backend_domain.Entities.RecordBatch", "RecordBatch")
@@ -203,6 +239,11 @@ namespace payroll_system_backend_infrastructure.Migrations
                     b.Navigation("Adjustment");
 
                     b.Navigation("Record");
+                });
+
+            modelBuilder.Entity("payroll_system_backend_domain.Entities.Ledger", b =>
+                {
+                    b.Navigation("ImmutableAdjustments");
                 });
 
             modelBuilder.Entity("payroll_system_backend_domain.Entities.RecordBatch", b =>
