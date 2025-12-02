@@ -18,6 +18,7 @@ public static class RecordMapper
       HoursGarnered = record.HoursGarnered,
       Late = record.Late,
       Overtime = record.Overtime,
+      Holiday = record.Holiday,
       HourlyRate = record.HourlyRate,
       AdjustmentsId = [.. record.Adjustments.Select(s => s.Id)]
     };
