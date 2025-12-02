@@ -55,11 +55,12 @@ public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBa
 
       double basePay = CalculateBasePay(record);
       double overtimePay = CalculateOvertimePay(record);
+      double holidayPay = CalculateHolidayPay(record);
       double lateDeduction = CalculateLateDeduction(record);
       double additions = CalculateAdditions(record, basePay);
       double deductions = CalculateDeductions(record, basePay);
       double totalDeduction = lateDeduction + deductions;
-      double totalAddition = overtimePay + additions;
+      double totalAddition = overtimePay + holidayPay + additions;
       double grossPay = basePay + totalAddition;
       double netPay = grossPay - totalDeduction;
 
@@ -85,10 +86,18 @@ public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBa
 
       immutableAdjustments.Add(new ImmutableAdjustment()
       {
-        Name = "Overtime Pay",
-        Amount = overtimePay,
+        Name = "Late Deduction",
+        Amount = lateDeduction,
         AdjustmentType = AdjustmentType.DEDUCTIONS
       });
+
+      immutableAdjustments.Add(new ImmutableAdjustment()
+      {
+        Name = "Holiday Pay",
+        Amount = holidayPay,
+        AdjustmentType = AdjustmentType.ADDITIONS
+      });
+
 
       ledgers.Add(new Ledger
       {
@@ -106,6 +115,11 @@ public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBa
     }
 
     return ledgers;
+  }
+
+  private double CalculateHolidayPay(Record record)
+  {
+    return record.Holiday * record.HourlyRate;
   }
 
   private static double CalculateIndividualAdjustment(Adjustment adjustment, double basePay)

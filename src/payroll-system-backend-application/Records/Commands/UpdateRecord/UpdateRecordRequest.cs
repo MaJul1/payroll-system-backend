@@ -11,6 +11,7 @@ public class UpdateRecordRequest : IRequest
   public double HoursGarnered { get; set; }
   public double Late { get; set; }
   public double Overtime { get; set; }
+  public double Holiday { get; set; }
   public double HourlyRate { get; set; }
   public int[] AdjustmentId {get; set;} = null!;
 

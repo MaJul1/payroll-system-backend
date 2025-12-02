@@ -11,6 +11,7 @@ public class Record
   public double Late { get; set; }
   public double Overtime { get; set; }
   public double HourlyRate { get; set; }
+  public double Holiday { get; set; }
 
   public RecordBatch RecordBatch { get; set; } = null!;
   public int RecordBatchId { get; set; }
