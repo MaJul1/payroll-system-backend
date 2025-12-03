@@ -11,11 +11,13 @@ public class ProcessRecordsHandler : IRequestHandler<ProcessRecordsRequest>
 {
   private readonly IRepository<Record> _recordRepository;
   private readonly ILedgerService _ledgerService;
+  private readonly IRecordService _recordService;
 
-  public ProcessRecordsHandler(IRepository<Record> recordRepository, ILedgerService ledgerService)
+  public ProcessRecordsHandler(IRepository<Record> recordRepository, ILedgerService ledgerService, IRecordService recordService)
   {
     _recordRepository = recordRepository;
     _ledgerService = ledgerService;
+    _recordService = recordService;
   }
 
   public async ValueTask<Unit> Handle(ProcessRecordsRequest request, CancellationToken cancellationToken)
@@ -31,6 +33,8 @@ public class ProcessRecordsHandler : IRequestHandler<ProcessRecordsRequest>
 
     await _ledgerService.AddLedgersAsync(ledgers);
     
+    await _recordService.DeleteRecordRangeAsync([.. records.Select(r => r.Id)]);
+
     return Unit.Value;
   }
   private List<Ledger> ProcessRecords(ICollection<Record> records)
