@@ -5,5 +5,5 @@ namespace payroll_system_backend_application.Records;
 
 public interface IRecordService
 {
-  public Task DeleteRecordRangeAsync(IEnumerable<Record> records);
+  public Task DeleteRecordRangeAsync(int[] records);
 }
