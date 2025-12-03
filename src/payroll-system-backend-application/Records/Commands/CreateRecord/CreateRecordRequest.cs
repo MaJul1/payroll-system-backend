@@ -13,8 +13,5 @@ public class CreateRecordRequest : IRequest
   public double Overtime { get; set; }
   public double Holiday { get; set; }
   public double HourlyRate { get; set; }
-  
-  [Required]
-  public int RecordBatchId { get; set; }
   public int[] AdjustmentId {get; set;} = null!;
 }

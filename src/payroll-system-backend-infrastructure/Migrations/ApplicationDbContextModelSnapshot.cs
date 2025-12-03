@@ -48,6 +48,19 @@ namespace payroll_system_backend_infrastructure.Migrations
                     b.ToTable("Adjustments");
                 });
 
+            modelBuilder.Entity("payroll_system_backend_domain.Entities.Employee", b =>
+                {
+                    b.Property<string>("EmployeeId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("RecentPayPeriod")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("EmployeeId");
+
+                    b.ToTable("Employees");
+                });
+
             modelBuilder.Entity("payroll_system_backend_domain.Entities.ImmutableAdjustment", b =>
                 {
                     b.Property<int>("Id")
@@ -94,9 +107,6 @@ namespace payroll_system_backend_infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("EndDate")
-                        .HasColumnType("datetime2");
-
                     b.Property<string>("FullName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -109,9 +119,6 @@ namespace payroll_system_backend_infrastructure.Migrations
 
                     b.Property<double>("NetPay")
                         .HasColumnType("float");
-
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
 
                     b.HasKey("Id");
 
@@ -154,8 +161,6 @@ namespace payroll_system_backend_infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("RecordBatchId");
-
                     b.ToTable("Records");
                 });
 
@@ -174,35 +179,6 @@ namespace payroll_system_backend_infrastructure.Migrations
                     b.ToTable("RecordAdjustments");
                 });
 
-            modelBuilder.Entity("payroll_system_backend_domain.Entities.RecordBatch", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("DateCreated")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime>("EndDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("RecordBatches");
-                });
-
             modelBuilder.Entity("payroll_system_backend_domain.Entities.ImmutableAdjustment", b =>
                 {
                     b.HasOne("payroll_system_backend_domain.Entities.Ledger", "Ledger")
@@ -212,17 +188,6 @@ namespace payroll_system_backend_infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Ledger");
-                });
-
-            modelBuilder.Entity("payroll_system_backend_domain.Entities.Record", b =>
-                {
-                    b.HasOne("payroll_system_backend_domain.Entities.RecordBatch", "RecordBatch")
-                        .WithMany("Records")
-                        .HasForeignKey("RecordBatchId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("RecordBatch");
                 });
 
             modelBuilder.Entity("payroll_system_backend_domain.Entities.RecordAdjustments", b =>
@@ -247,11 +212,6 @@ namespace payroll_system_backend_infrastructure.Migrations
             modelBuilder.Entity("payroll_system_backend_domain.Entities.Ledger", b =>
                 {
                     b.Navigation("ImmutableAdjustments");
-                });
-
-            modelBuilder.Entity("payroll_system_backend_domain.Entities.RecordBatch", b =>
-                {
-                    b.Navigation("Records");
                 });
 #pragma warning restore 612, 618
         }

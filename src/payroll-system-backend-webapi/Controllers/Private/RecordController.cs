@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 using payroll_system_backend_application.Records.Commands.CreateRecord;
 using payroll_system_backend_application.Records.Commands.DeleteRecord;
 using payroll_system_backend_application.Records.Commands.UpdateRecord;
-using payroll_system_backend_application.Records.Query.GetRecordsByBatchId;
 
 namespace payroll_system_backend_webapi.Controllers.Private
 {
@@ -19,14 +18,6 @@ namespace payroll_system_backend_webapi.Controllers.Private
         public RecordController(IMediator mediator)
         {
             _mediator = mediator;
-        }
-
-        [HttpGet("get-records-by-batch-id")]
-        public async Task<ActionResult<GetRecordsByBatchIdResponse>> GetRecordsByBatchId([FromQuery] GetRecordsByBatchIdRequest request)
-        {
-            var response = await _mediator.Send(request);
-
-            return Ok(response);
         }
 
         [HttpPost("create-record")]

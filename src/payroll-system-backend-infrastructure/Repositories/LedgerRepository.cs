@@ -58,10 +58,8 @@ public class LedgerRepository : IRepository<Ledger>
     if (ledger != null)
     {
       ledger.EmployeeId = entity.EmployeeId;
-      ledger.EndDate = entity.EndDate;
       ledger.FullName = entity.FullName;
       ledger.GrossPay = entity.GrossPay;
-      ledger.StartDate = entity.StartDate;
       ledger.NetPay = entity.NetPay;
       ledger.IsArchived = entity.IsArchived;
 

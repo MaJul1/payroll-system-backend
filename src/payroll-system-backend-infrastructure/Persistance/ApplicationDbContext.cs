@@ -10,7 +10,6 @@ public class ApplicationDbContext : DbContext
   {
   }
 
-  public DbSet<RecordBatch> RecordBatches { get; set; } = null!;
   public DbSet<Record> Records { get; set; } = null!;
   public DbSet<Adjustment> Adjustments { get; set; } = null!;
   public DbSet<RecordAdjustments> RecordAdjustments { get; set; } = null!;

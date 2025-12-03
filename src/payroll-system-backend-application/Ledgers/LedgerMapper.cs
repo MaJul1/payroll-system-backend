@@ -14,8 +14,6 @@ public static class LedgerMapper
       Id = ledger.Id,
       EmployeeId = ledger.EmployeeId,
       FullName = ledger.FullName,
-      StartDate = ledger.StartDate,
-      EndDate = ledger.EndDate,
       CreationDate = ledger.CreationDate,
       GrossPay = ledger.GrossPay,
       IsArchived = ledger.IsArchived,

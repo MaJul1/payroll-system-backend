@@ -13,7 +13,6 @@ public class Record
   public double HourlyRate { get; set; }
   public double Holiday { get; set; }
 
-  public RecordBatch RecordBatch { get; set; } = null!;
   public int RecordBatchId { get; set; }
 
   public ICollection<Adjustment> Adjustments { get; set; } = null!;

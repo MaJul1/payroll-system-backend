@@ -5,47 +5,35 @@ using payroll_system_backend_application.Ledgers;
 using payroll_system_backend_domain.Entities;
 using payroll_system_backend_domain.Enums;
 
-namespace payroll_system_backend_application.RecordBatches.Commands.ProcessRecordBatchToLedger;
+namespace payroll_system_backend_application.Records.Commands.ProcessRecords;
 
-public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBatchToLedgerRequest>
+public class ProcessRecordsHandler : IRequestHandler<ProcessRecordsRequest>
 {
-  private readonly IRepository<RecordBatch> _recordBatchRepository;
+  private readonly IRepository<Record> _recordRepository;
   private readonly ILedgerService _ledgerService;
 
-  public ProcessRecordBatchToLedgerHandler
-  (
-    IRepository<RecordBatch> recordBatchRepository,
-    ILedgerService ledgerService
-    )
+  public ProcessRecordsHandler(IRepository<Record> recordRepository, ILedgerService ledgerService)
   {
-    _recordBatchRepository = recordBatchRepository;
+    _recordRepository = recordRepository;
     _ledgerService = ledgerService;
   }
 
-  public async ValueTask<Unit> Handle(ProcessRecordBatchToLedgerRequest request, CancellationToken cancellationToken)
+  public async ValueTask<Unit> Handle(ProcessRecordsRequest request, CancellationToken cancellationToken)
   {
-    var recordBatch = await _recordBatchRepository.GetByIdAsync(request.RecordBatchId)
-      ?? throw new ArgumentNullException($"Unable to find record batch with an ID of {request.RecordBatchId}");
+    var records = await _recordRepository.GetAllAsNoTrackingAsync();
 
-    var records = recordBatch.Records;
-
-    if (records.Count == 0)
+    if (!records.Any())
     {
-      throw new ArgumentNullException("Record batch contains no records to process.");
+      throw new ArgumentNullException("No records found to process.");
     }
 
-    List<Ledger> processedLedgers = ProcessRecords(records, recordBatch);
+    var ledgers = ProcessRecords([.. records]);
 
-    await _ledgerService.AddLedgersAsync(processedLedgers);
-
-    recordBatch.Status = RecordBatchStatusType.ADDED;
-
-    await _recordBatchRepository.UpdateAsync(recordBatch);
-
+    await _ledgerService.AddLedgersAsync(ledgers);
+    
     return Unit.Value;
   }
-
-  private List<Ledger> ProcessRecords(ICollection<Record> records, RecordBatch batch)
+  private List<Ledger> ProcessRecords(ICollection<Record> records)
   {
     List<Ledger> ledgers = [];
 
@@ -64,7 +52,7 @@ public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBa
       double grossPay = basePay + totalAddition;
       double netPay = grossPay - totalDeduction;
 
-      foreach(var adjustment in record.Adjustments)
+      foreach (var adjustment in record.Adjustments)
       {
         double amount = CalculateIndividualAdjustment(adjustment, basePay);
         immutableAdjustments.Add(
@@ -103,8 +91,6 @@ public class ProcessRecordBatchToLedgerHandler : IRequestHandler<ProcessRecordBa
       {
         EmployeeId = record.EmployeeId,
         FullName = record.FullName,
-        StartDate = batch.StartDate,
-        EndDate = batch.EndDate,
         CreationDate = DateTime.UtcNow,
         BasePay = basePay,
         GrossPay = grossPay,
