@@ -22,5 +22,10 @@ public class ApplicationDbContext : DbContext
       .HasMany(r => r.Adjustments)
       .WithMany(r => r.Records)
       .UsingEntity<RecordAdjustments>();
+
+    modelBuilder.Entity<Record>()
+      .Property(r => r.EmployeeId)
+      .IsRequired()
+      .HasMaxLength(100);
   }
 }

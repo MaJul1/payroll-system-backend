@@ -48,19 +48,6 @@ namespace payroll_system_backend_infrastructure.Migrations
                     b.ToTable("Adjustments");
                 });
 
-            modelBuilder.Entity("payroll_system_backend_domain.Entities.Employee", b =>
-                {
-                    b.Property<string>("EmployeeId")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<DateTime>("RecentPayPeriod")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("EmployeeId");
-
-                    b.ToTable("Employees");
-                });
-
             modelBuilder.Entity("payroll_system_backend_domain.Entities.ImmutableAdjustment", b =>
                 {
                     b.Property<int>("Id")
@@ -135,7 +122,8 @@ namespace payroll_system_backend_infrastructure.Migrations
 
                     b.Property<string>("EmployeeId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("FullName")
                         .IsRequired()

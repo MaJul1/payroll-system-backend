@@ -22,7 +22,7 @@ public class ProcessRecordsHandler : IRequestHandler<ProcessRecordsRequest>
 
   public async ValueTask<Unit> Handle(ProcessRecordsRequest request, CancellationToken cancellationToken)
   {
-    var records = await _recordRepository.GetAllAsNoTrackingAsync();
+    var records = await _recordRepository.GetAllAsync();
 
     if (!records.Any())
     {

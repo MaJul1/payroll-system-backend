@@ -12,7 +12,6 @@ namespace payroll_system_backend_webapi.Controllers.Private
 {
     [Route("api/private/adjustment")]
     [ApiController]
-    [Authorize]
     [EndpointGroupName("private")]
     public class AdjustmentController : ControllerBase
     {
