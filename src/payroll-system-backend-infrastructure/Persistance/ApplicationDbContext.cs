@@ -10,11 +10,11 @@ public class ApplicationDbContext : DbContext
   {
   }
 
-  public DbSet<RecordBatch> RecordBatches { get; set; } = null!;
   public DbSet<Record> Records { get; set; } = null!;
   public DbSet<Adjustment> Adjustments { get; set; } = null!;
   public DbSet<RecordAdjustments> RecordAdjustments { get; set; } = null!;
   public DbSet<Ledger> Ledgers { get; set; } = null!;
+  public DbSet<ImmutableAdjustment> ImmutableAdjustments {get; set;} = null!;
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)
   {
@@ -22,5 +22,10 @@ public class ApplicationDbContext : DbContext
       .HasMany(r => r.Adjustments)
       .WithMany(r => r.Records)
       .UsingEntity<RecordAdjustments>();
+
+    modelBuilder.Entity<Record>()
+      .Property(r => r.EmployeeId)
+      .IsRequired()
+      .HasMaxLength(100);
   }
 }

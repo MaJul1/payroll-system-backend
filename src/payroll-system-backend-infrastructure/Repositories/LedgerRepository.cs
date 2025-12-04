@@ -34,17 +34,17 @@ public class LedgerRepository : IRepository<Ledger>
 
   public async Task<IEnumerable<Ledger>> GetAllAsNoTrackingAsync()
   {
-    return await Task.FromResult(_context.Ledgers.AsNoTracking());
+    return await Task.FromResult(_context.Ledgers.Include(l => l.ImmutableAdjustments).AsNoTracking());
   }
 
   public async Task<IEnumerable<Ledger>> GetAllAsync()
   {
-    return await Task.FromResult(_context.Ledgers);
+    return await Task.FromResult(_context.Ledgers.Include(l => l.ImmutableAdjustments));
   }
 
   public async Task<Ledger?> GetByIdAsync(int id)
   {
-    return await _context.Ledgers.FindAsync(id);
+    return await _context.Ledgers.Include(l => l.ImmutableAdjustments).FirstOrDefaultAsync(l => l.Id == id);
   }
 
   public Task<int> GetCountAsync()
@@ -58,11 +58,8 @@ public class LedgerRepository : IRepository<Ledger>
     if (ledger != null)
     {
       ledger.EmployeeId = entity.EmployeeId;
-      ledger.Deductions= entity.Deductions;
-      ledger.EndDate = entity.EndDate;
       ledger.FullName = entity.FullName;
       ledger.GrossPay = entity.GrossPay;
-      ledger.StartDate = entity.StartDate;
       ledger.NetPay = entity.NetPay;
       ledger.IsArchived = entity.IsArchived;
 

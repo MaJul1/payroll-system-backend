@@ -38,19 +38,18 @@ public class RecordRepository : IRepository<Record>
 
   public async Task<IEnumerable<Record>> GetAllAsNoTrackingAsync()
   {
-    return await Task.FromResult(_context.Records.AsNoTracking());
+    return await Task.FromResult(_context.Records.Include(r => r.Adjustments).AsNoTracking());
   }
 
   public async Task<IEnumerable<Record>> GetAllAsync()
   {
-    return await Task.FromResult(_context.Records);
+    return await Task.FromResult(_context.Records.Include(r => r.Adjustments));
   }
 
   public async Task<Record?> GetByIdAsync(int id)
   {
     var record = await _context.Records
       .Include(r => r.Adjustments)
-      .Include(r => r.RecordBatch)
       .AsSplitQuery()
       .FirstOrDefaultAsync(r => r.Id == id);
     

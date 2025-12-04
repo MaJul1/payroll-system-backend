@@ -11,7 +11,6 @@ namespace payroll_system_backend_webapi.Controllers.Private
 {
     [Route("api/private/ledger")]
     [ApiController]
-    [Authorize]
     [EndpointGroupName("private")]
     public class LedgerController : ControllerBase
     {

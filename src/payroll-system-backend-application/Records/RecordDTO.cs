@@ -11,5 +11,6 @@ public class RecordDTO
   public double Late { get; set; }
   public double Overtime { get; set; }
   public double HourlyRate { get; set; }
+  public double Holiday {get; set;}
   public int[] AdjustmentsId {get; set;} = null!;
 }

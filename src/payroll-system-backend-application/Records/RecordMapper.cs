@@ -1,7 +1,7 @@
 using System;
+using payroll_system_backend_application.Records.Commands.AddRecord;
 using payroll_system_backend_application.Records.Commands.CreateRecord;
 using payroll_system_backend_application.Records.Commands.UpdateRecord;
-using payroll_system_backend_application.Records.Query;
 using payroll_system_backend_domain.Entities;
 
 namespace payroll_system_backend_application.Records;
@@ -18,6 +18,7 @@ public static class RecordMapper
       HoursGarnered = record.HoursGarnered,
       Late = record.Late,
       Overtime = record.Overtime,
+      Holiday = record.Holiday,
       HourlyRate = record.HourlyRate,
       AdjustmentsId = [.. record.Adjustments.Select(s => s.Id)]
     };
@@ -35,7 +36,6 @@ public static class RecordMapper
       Late = request.Late,
       Overtime = request.Overtime,
       HourlyRate = request.HourlyRate,
-      RecordBatchId = request.RecordBatchId
     };
     
     return record;
@@ -51,6 +51,21 @@ public static class RecordMapper
       HoursGarnered = request.HoursGarnered,
       Late = request.Late,
       Overtime = request.Overtime,
+      HourlyRate = request.HourlyRate,
+    };
+
+    return record;
+  }
+
+  public static Record ToRecord(this AddRecordRequest request)
+  {
+    Record record = new ()
+    {
+      EmployeeId = request.EmployeeId,
+      FullName = request.FullName,
+      HoursGarnered = request.Attendance.Sum(a => a.HoursGarnered),
+      Late = request.Attendance.Sum(a => a.Late),
+      Overtime = request.Attendance.Sum(a => a.Overtime),
       HourlyRate = request.HourlyRate,
     };
 

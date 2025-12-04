@@ -8,22 +8,16 @@ namespace payroll_system_backend_application.Records.Commands.CreateRecord;
 public class CreateRecordHandler : IRequestHandler<CreateRecordRequest>
 {
   private readonly IRepository<Record> _recordRepository;
-  private readonly IRepository<RecordBatch> _recordBatchRepository;
   private readonly IRepository<Adjustment> _adjustmentRepository;
 
-  public CreateRecordHandler(IRepository<Record> recordRepository, IRepository<RecordBatch> recordBatchRepository, IRepository<Adjustment> adjustmentRepository)
+  public CreateRecordHandler(IRepository<Record> recordRepository, IRepository<Adjustment> adjustmentRepository)
   {
     _recordRepository = recordRepository;
-    _recordBatchRepository = recordBatchRepository;
     _adjustmentRepository = adjustmentRepository;
   }
   
   public async ValueTask<Unit> Handle(CreateRecordRequest request, CancellationToken cancellationToken)
   {
-    if (!await _recordBatchRepository.ExistsAsync(request.RecordBatchId))
-    {
-      throw new Exception("RecordBatch does not exist");
-    }
 
     List<Adjustment> adjustments = [];
     foreach (var adjustmentId in request.AdjustmentId)
