@@ -9,6 +9,8 @@ namespace payroll_system_backend_webapi.Controllers.Private
     [Route("api/auth")]
     [ApiController]
     [EndpointGroupName("private")]
+    [Authorize]
+
     public class AuthenticationController : ControllerBase
     {
         private readonly IAuthenticationService _authenticationService;

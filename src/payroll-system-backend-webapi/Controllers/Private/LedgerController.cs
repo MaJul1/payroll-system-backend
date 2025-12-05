@@ -12,6 +12,8 @@ namespace payroll_system_backend_webapi.Controllers.Private
     [Route("api/private/ledger")]
     [ApiController]
     [EndpointGroupName("private")]
+    [Authorize]
+
     public class LedgerController : ControllerBase
     {
         private readonly ILogger<LedgerController> _logger;
