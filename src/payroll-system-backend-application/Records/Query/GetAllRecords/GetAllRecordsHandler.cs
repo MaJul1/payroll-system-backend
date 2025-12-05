@@ -18,7 +18,9 @@ public class GetAllRecordsHandler : IRequestHandler<GetAllRecordsRequest, GetAll
   {
     var records = await _recordRepository.GetAllAsync();
 
-    records = records.Where(r => string.IsNullOrEmpty(request.Search) ||  r.EmployeeId.Contains(request.Search, StringComparison.OrdinalIgnoreCase));
+    records = records.Where(r => string.IsNullOrEmpty(request.Search) 
+      ||  r.EmployeeId.Contains(request.Search, StringComparison.OrdinalIgnoreCase)
+      || r.FullName.Contains(request.Search, StringComparison.OrdinalIgnoreCase));
 
     int pageSize = 20;
     int totalPage = (int)Math.Ceiling((double)records.Count() / pageSize);

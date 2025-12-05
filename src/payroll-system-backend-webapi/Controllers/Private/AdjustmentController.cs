@@ -13,6 +13,7 @@ namespace payroll_system_backend_webapi.Controllers.Private
     [Route("api/private/adjustment")]
     [ApiController]
     [EndpointGroupName("private")]
+    [Authorize]
     public class AdjustmentController : ControllerBase
     {
         private readonly IMediator _mediator;

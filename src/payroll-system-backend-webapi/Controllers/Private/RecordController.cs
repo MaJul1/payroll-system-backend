@@ -16,6 +16,8 @@ namespace payroll_system_backend_webapi.Controllers.Private
     [Route("api/private/record")]
     [ApiController]
     [EndpointGroupName("private")]
+    [Authorize]
+
     public class RecordController : ControllerBase
     {
         private readonly IMediator _mediator;
